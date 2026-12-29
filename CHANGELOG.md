@@ -70,6 +70,7 @@ You see more of what the other players do, their blows included. A host can chan
 * The weapon of another player stays up when they aim and stand up from a crouch.
 * Players who fight are shown closer to where they are.
 * A new version of kiwi6 can come in while you play, without closing the game. The first one to do so is the one after this one.
+* The relay for a PS5 from 0.1.1 is no longer supplied. There is no kiwi6 client for the PS5 yet; we are working on one.
 
 **For hosts**
 

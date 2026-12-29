@@ -27,7 +27,7 @@ service to depend on and no database to install.
 | **Play**, on Windows 10 or 11 | `kiwi6-<version>-beta-player-windows.zip` | [Three steps](#play-in-three-steps) |
 | **Play**, on Linux: to try | `kiwi6-<version>-beta-player-linux.zip` | [Proton or Wine](docs/INSTALL.md#linux) |
 | **Play**, on macOS: to try | `kiwi6-<version>-beta-player-macos.zip` | [A layer for Windows](docs/INSTALL.md#macos) |
-| **Play**, on a PS5: to try | A relay for the computer beside it | [What it takes](docs/INSTALL.md#ps5) |
+| **Play**, on a PS5 | Nothing yet | There is no kiwi6 client for the PS5 yet; we are working on one. |
 | **Host a server**, on Windows | `kiwi6-<version>-beta-server-windows.zip` | [Five minutes](#host-in-five-minutes) |
 | **Host a server**, on Linux x64 | `kiwi6-<version>-beta-server-linux-x64.tar.gz` | [Five minutes](#host-in-five-minutes) |
 | **Host a server**, on Linux arm64 or on a Mac: to try | One archive for each processor | [Linux](docs/HOSTING.md#linux), [macOS](docs/HOSTING.md#macos) |
@@ -457,7 +457,7 @@ link. It still reads the public lists, unless `[discovery] enabled = false`.
 | **Windows** 10 and 11, 64 bit | **Works today.** One archive, with the bridge inside. | **Runs today**, tested with simulated players, and with the game by one person at a time. |
 | **[Linux](docs/platforms/linux.md)** | **To try.** An archive for Proton or Wine. The network, the menu, the voice and the profile work under Wine with a stand-in for the game. Nobody has played in the game itself yet. | **Runs today** on x64, tested with simulated players. It needs glibc 2.28 or later: Ubuntu 20.04, Debian 10, Red Hat Enterprise Linux 8 and newer. For arm64, an archive to try: it ran under emulation, and nobody has started it on an ARM computer yet. |
 | **[macOS](docs/platforms/macos.md)** | **Never tried.** An archive for a Mac where a layer such as CrossOver already runs the game. | **To try.** An archive for each processor, for macOS 13 or later. Nobody has started it on a Mac yet. |
-| **[PS5](docs/platforms/ps5.md)** | **To try, by people who already have what it takes.** A relay on a computer beside the console, with Windows, Linux or macOS, carries one player: walking, driving, names, clothes, hits, chat and voice. It was tried with simulated consoles only. No application for the console is supplied. | No server runs on it. |
+| **[PS5](docs/platforms/ps5.md)** | **Not yet.** There is no kiwi6 client for the PS5 yet; we are working on one. | No server runs on it. |
 
 The measurements on this page come from tests with simulated players, and no server with
 real players is recorded yet. [In progress](docs/SYSTEMS.md#in-progress) says what each

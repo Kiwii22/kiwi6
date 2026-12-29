@@ -135,8 +135,8 @@ one yet. For players who count on your server, host on Windows, on Linux or on a
 
 ## PS5
 
-No server runs on the console. Use another platform of this page: a player on a PS5 joins it like
-the others. [Installing](INSTALL.md#ps5) says where these players stand.
+No server runs on the console: use another platform of this page. There is no kiwi6 client for the PS5
+yet; we are working on one.
 
 ## First start
 

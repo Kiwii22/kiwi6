@@ -1,8 +1,8 @@
 # A server that never stops
 
 When a server stops for a twentieth of a second, all its players see everybody jump at the same time.
-This page helps you find what stops yours, and avoid it. It is about servers on Linux, Windows and macOS: a PS5
-joins a server that runs on one of them.
+This page helps you find what stops yours, and avoid it. It is about servers on Linux, Windows and macOS: no
+server runs on a PS5.
 
 ## Look first
 

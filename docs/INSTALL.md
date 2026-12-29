@@ -7,7 +7,7 @@ kiwi6 is made for four platforms. Find yours, then follow its part.
 | **Windows** 10 and 11, 64 bit | [Works today](#windows). One archive, with the bridge inside | [Runs today](HOSTING.md#windows), tested with simulated players, and with the game by one person at a time |
 | **Linux** | [To try](#linux), with an archive for Proton or Wine. The network, the menu, the voice and the profile work under Wine with a stand-in for the game. Nobody has played in the game itself yet | [Runs today](HOSTING.md#linux) on x64, tested with simulated players. For arm64, an archive to try |
 | **macOS** | [Never tried](#macos), with an archive for a Mac where a layer for programs of Windows already runs the game | [To try](HOSTING.md#macos), with an archive for each processor. Nobody has started it on a Mac yet |
-| **PS5** | [To try](#ps5), by people who already have what it takes: a relay on a computer beside the console. It was tried with simulated consoles only. No application for the console is supplied | [No server runs on it](HOSTING.md#ps5) |
+| **PS5** | [Not yet](#ps5). There is no kiwi6 client for the PS5 yet; we are working on one. | [No server runs on it](HOSTING.md#ps5) |
 
 This page is for players. To run a server, read [Hosting](HOSTING.md).
 
@@ -100,20 +100,8 @@ nobody knows yet. For a server on a Mac, see [Hosting](HOSTING.md#macos).
 
 ## PS5
 
-**To try, by people who already have what it takes.** A relay runs on a computer beside the console, and
-carries walking, driving, names, clothes, hits, chat and voice. It has been tested with simulated consoles
-only. It needs a compatible multiplayer application that already runs on a console of your own: no
-application is supplied.
-
-| The computer beside the console | Its archive |
-|---|---|
-| Windows, 64 bit | `kiwi6-<version>-beta-ps5-relay-windows.zip` |
-| Linux, Intel or AMD processor | `kiwi6-<version>-beta-ps5-relay-linux-x64.tar.gz` |
-| A Mac with Apple silicon | `kiwi6-<version>-beta-ps5-relay-macos-apple-silicon.tar.gz` |
-| A Mac with an Intel processor | `kiwi6-<version>-beta-ps5-relay-macos-intel.tar.gz` |
-
-The two for a Mac were checked without one, and nobody has started them yet: they are the last to choose.
-[kiwi6 and the PS5](platforms/ps5.md) has the steps.
+There is no kiwi6 client for the PS5 yet; we are working on one. [kiwi6 and the PS5](platforms/ps5.md)
+says what became of the relay.
 
 ## What the archive holds
 

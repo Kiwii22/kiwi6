@@ -29,18 +29,17 @@ each](platforms/README.md) says what works there.
 | **Windows** 10 and 11, 64 bit | **Works today.** One archive, with the bridge inside. | **Runs today**, tested with simulated players, and with the game by one person at a time. |
 | **Linux** | **To try.** An archive for Proton or Wine. The network, the menu, the voice and the profile work under Wine with a stand-in for the game. Nobody has played in the game itself yet. | **Runs today** on x64, tested with simulated players, with glibc 2.28 or later. For arm64, an archive to try. |
 | **macOS** | **Never tried.** An archive for a Mac where a layer such as CrossOver already runs the game. | **To try.** An archive for each processor. Nobody has started it on a Mac yet. |
-| **PS5** | **To try, by people who already have what it takes.** A relay on a computer beside the console, tried with simulated consoles only. | No server runs on it. |
+| **PS5** | **Not yet.** There is no kiwi6 client for the PS5 yet; we are working on one. | No server runs on it. |
 
 [In progress](#in-progress) says what is missing.
 
 ### Packages that can be checked
 
 One archive per system for the player, with the client and the bridge inside. The files are the same
-in the three, and those for Linux and macOS add a first page. For a PS5, one archive holds the relay for
-each computer that may stand beside the console: Windows, Linux x64 and the two processors of a Mac. One
-archive per system for hosts, with the server, the panel, the systems and the catalogues: Windows x64,
-Linux x64 and arm64, macOS on Apple silicon and on Intel. `SHA256SUMS` covers them all, and the same files
-always give the same archive.
+in the three, and those for Linux and macOS add a first page. One archive per system for hosts, with the
+server, the panel, the systems and the catalogues: Windows x64, Linux x64 and arm64, macOS on Apple silicon
+and on Intel. `SHA256SUMS` covers them all, and the same files always give the same archive. There is no
+archive for a PS5: there is no kiwi6 client for the PS5 yet; we are working on one.
 
 * Check a file: [on Windows](INSTALL.md#windows), [on Linux](HOSTING.md#linux).
 * [Updates](UPDATES.md) says what kiwi6 checks by itself, for every new version.
@@ -94,7 +93,7 @@ here" means tests that ran offline on a developer machine, with simulated player
 | Servers on Windows and on Linux x64 | Run today. The server program is tested here, with simulated players, including long runs. The one for Windows was tried with the game too, by one person at a time. | A server with real players on each. |
 | Players on Linux | To try. The network, the menu in the browser of the system, the voice and the profile work under Wine 10 with a stand-in for the game. | A first try by a player in the game itself, and a menu over the game: the part that draws it is a component of Windows. [kiwi6 on Linux](platforms/linux.md) says more. |
 | Players on macOS | Never tried. The network library is written for macOS too. | A first try in a layer that runs the game there. [kiwi6 on macOS](platforms/macos.md) says more. |
-| Players on a PS5 | To try. A relay that runs on a PC carries one player: walking, driving, names, clothes, hits, chat and voice. Tested with simulated consoles only. | A first try with a real console. No application for the console is supplied. [kiwi6 and the PS5](platforms/ps5.md) says more. |
+| Players on a PS5 | There is no kiwi6 client for the PS5 yet; we are working on one. | The client. [kiwi6 and the PS5](platforms/ps5.md) says more. |
 | Servers on macOS | To try. Built for Apple silicon and for Intel, and checked without a Mac. | A first start on each. |
 | Servers on Linux arm64 | To try. Built, with the same needs as on x64. It ran under emulation with 24 simulated players: voice, scripts, database, stop and restart. The C library there was not the one of a real system. | A first start on an ARM computer. |
 | Servers on a PS5 | Nothing runs on the console. | There is no server application. |

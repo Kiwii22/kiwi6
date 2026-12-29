@@ -13,7 +13,7 @@ versions play together, so nobody has to update on the same day.
 | Windows | By itself: the new version runs after one or two more starts of the game | By itself, each time it starts, when you type `update`, or by the server manager |
 | Linux | The same code under Proton and Wine: [to try](INSTALL.md#linux) | The same as on Windows |
 | macOS | The same: [never tried](INSTALL.md#macos) | The same: [never tried](HOSTING.md#macos) |
-| PS5 | By hand: take the relay of the new version, see [Installing](INSTALL.md#ps5) | No server runs on it |
+| PS5 | There is no kiwi6 client for the PS5 yet; we are working on one | No server runs on it |
 
 Your nickname, favourites, settings and key are not in the folder of the mod. A new version
 finds them again.
