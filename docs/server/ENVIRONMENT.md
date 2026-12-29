@@ -22,7 +22,7 @@ people = 1.0
 | `weather` | The weather every player sees: `sunny`, `clear`, `clouds`, `overcast`, `fog`, `drizzle`, `rain`, `thunder` or `hurricane`. |
 | `traffic` | The vehicles the game puts in the streets by itself, from `0`, none, to `1`, as many as it does alone. |
 | `people` | The same for the people on foot. |
-| `shared_people` | Players who are near each other see the same people on foot, unless it is `false`. See [below](#the-same-people-for-everybody). |
+| `shared_people` | Players who are near each other share a part of the people on foot, unless it is `false`. See [below](#the-same-people-for-everybody). |
 | `shared_traffic` | The same for the vehicles that drive by. See [below](#the-same-traffic-for-everybody). |
 
 Every line is optional. A line left out says nothing, and that part of the game stays as each
@@ -100,7 +100,7 @@ resource changes one of the file.
 ## The same people for everybody
 
 Each game fills its streets by itself: two players side by side would not see the same people go by. The
-server has them share the ones on foot. To leave each player his own:
+server has them share a part of the ones on foot. The others still differ. To leave each player his own:
 
 ```toml
 [environment]
@@ -135,7 +135,7 @@ people of their own game. With `true` in the file, the log says so at the start,
 
 ## The same traffic for everybody
 
-The same goes for the vehicles that drive through the streets, each with its driver. To leave each player
+The same goes for a part of the vehicles that drive through the streets, each with its driver. To leave each player
 his own:
 
 ```toml

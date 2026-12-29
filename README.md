@@ -2,7 +2,7 @@
 
 # KIWI6 Beta
 
-**Current version: [0.1.2 Beta](docs/releases/v0.1.2.md)** · [What changed](CHANGELOG.md)
+**Current version: [0.1.3 Beta](docs/releases/v0.1.3.md)** · [What changed](CHANGELOG.md)
 
 **KIWI6 is in beta.** It works, some things are still rough, and updates come often. When something goes
 wrong, [tell us](docs/PLAYING.md#report-a-problem): the menu prepares the report.

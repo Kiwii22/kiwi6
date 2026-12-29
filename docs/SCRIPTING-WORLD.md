@@ -880,7 +880,7 @@ end)
 
 * One part stands in each `slot`: a new one takes the place of the other. A server offers 64, a weapon takes six.
 * `weapons.tints(weapon)` names the colours that a weapon takes, such as `gold`, `wasabi-gloss` or `camo-12`: 62 of
-  the 117 weapons take one. The colour comes with kiwi6 0.1.2 in the game of the player: an older client shows the
+  the 117 weapons take one. The colour shows since 0.1.2 in the game of the player: an older client shows the
   weapon without it.
 * A part can be a real one of the game: `weapons.addPart("zoom", {piece = "zoom-3x", open = true})` puts that scope on the
   weapon. `weapons.pieces(weapon)` names those that it takes: scopes, magazines and ends of the barrel. One takes the

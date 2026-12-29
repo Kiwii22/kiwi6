@@ -95,16 +95,16 @@ too, at their place. One who aims keeps the weapon up, standing, walking, and on
 holds it low. One who reloads does it with their hands, whatever the rest of their body does.
 
 The head of a player who stands turns towards where they look. The thing in the hand of one who drinks, eats or works is the one that they hold in their own game, once the server and
-both players have 0.1.2. From the second time on, a weapon comes out in their hand as they take it. The mouth of a
+both players have a version that is not older than 0.1.2. From the second time on, a weapon comes out in their hand as they take it. The mouth of a
 player within 15 m moves while their voice is heard, whatever version they have.
 
-One who gets into a vehicle walks to its door, opens it and sits down, and gets out by it, once both players have
-0.1.2. In a roll or under a parachute, a player is seen where they are, without the movement. kiwi6 also has the
+One who gets into a vehicle walks to its door, opens it and sits down, and gets out by it, once neither player
+has a version older than 0.1.2. In a roll or under a parachute, a player is seen where they are, without the movement. kiwi6 also has the
 movement of one who slides over to the seat beside theirs, who jumps out of a moving car or who climbs a ladder: nobody
 has seen these three in the game yet.
 
-One who strikes is seen doing it: a punch, a kick, a shove, a guard, a dodge, a blade or the butt of a gun, once both
-players have 0.1.2. It is a movement and takes no health by itself. Whoever is hit by hand or by a bullet flinches, and
+One who strikes is seen doing it: a punch, a kick, a shove, a guard, a dodge, a blade or the butt of a gun, once neither
+player has a version older than 0.1.2. It is a movement and takes no health by itself. Whoever is hit by hand or by a bullet flinches, and
 can still walk and strike back.
 
 * Set: the replicated variable `game.recoil`. With `off`, nobody flinches.
@@ -738,7 +738,7 @@ the same sky, and a change reaches those who are there at once.
 The vehicles and the people that the game puts in the streets, each from 0 (none) to 1 (as
 many as the game does alone). Since 0.1.2, a circle of the map can have shares of its own: the
 square where the players meet, the street of a market. At 0 the streets are empty, and nobody
-vanishes in front of a player. Since 0.1.2 too, players who are near each other share them, with the parked cars. A host can turn that off.
+vanishes in front of a player. Since 0.1.2 too, players who are near each other share a part of them, and of the parked cars. A host can turn that off.
 
 * Set: `[environment] traffic`, `people`, and `[[environment.calm]]` for each circle, 32 at most.
 * Scripts: `world.setTraffic`, `world.setPeople`, `calm.set`, `calm.clear`, `calm.list`.

@@ -67,7 +67,7 @@ The picture shows the notice with sample data.
    the game loads by itself. Once that start has reached the world, the one after it takes the client: the
    new version then runs, and the menu shows its number. A version that changes only one of the two parts
    takes **one start** instead of **two**. The previous files are kept. When the new version fails three
-   starts, the previous one comes back by itself. The version after 0.1.2 may also come in
+   starts, the previous one comes back by itself. Since 0.1.2, a new version may also come in
    [while you play](#without-closing-the-game).
 
 A player turns the installation off with **Install updates automatically** in the settings of the menu: kiwi6
@@ -215,14 +215,14 @@ To go back to the version before, take the copy that was made for the update:
 [the guide of the server manager](SERVER-MANAGER.md#backup-and-recovery) has the steps, and what to undo
 first for a server behind a tunnel, or with lines written by hand.
 
-From 0.1.1 to 0.1.2, there is nothing to change in your files. The accounts, the money, the bans and the data of the
-resources are read by both versions. Two things show:
+From 0.1.2, there is nothing to change in your files. From 0.1.1, neither: the accounts, the money, the bans and the
+data of the resources are read by both versions. Three things show after it:
 
 * With `traffic` and `people` at `0` in `[environment]`, kiwi6 now takes away what the game used to leave in the
   streets, parked vehicles included. We tried it with a stand-in for the game only. Above `0`, nothing changes.
 * A door that a resource holds half open with `doors.open` now opens on the same side for every player. It used to open
   away from each of them. If you chose the sign of its ratio by eye, look at that door again.
-* Players who are near each other now share the passers-by, the traffic and the parked cars. To leave each player their own
+* Players who are near each other now share a part of the passers-by, the traffic and the parked cars. To leave each player their own
   streets, set `shared_people` and `shared_traffic` of `[environment]` and `shared_parked` of `[cars]` to `false`.
 
 Before you go back to a release from before 0.1.2, undo what it does not know:

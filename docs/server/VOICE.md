@@ -19,7 +19,7 @@ Nobody hears itself, and a client that did not ask for voice when it joined rece
 player who [watches another through a camera](../SCRIPT-API.md#observing-a-player), or
 [flies its camera](../SCRIPT-API.md#flying-the-camera), hears whoever speaks around that
 camera, and no longer what is said around its character. Nobody hears it meanwhile, but its radio
-channel while it holds the radio key. Its client must be of version 0.1.2 or later: an older one
+channel while it holds the radio key. Its client must not be older than 0.1.2: an older one
 stays silent until the view is over.
 
 ## Settings

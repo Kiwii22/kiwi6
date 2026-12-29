@@ -59,7 +59,7 @@ end)
 | `wait(ms)` | Pauses the current task. Works in handlers, commands, timers and tasks. |
 | `players.list()`, `players.count()`, `players.exists(id)` | The players on the server. |
 | `players.name(id)`, `players.identifier(id)` | The display name, and the stable identifier `kiwi6:<key>`. |
-| `players.client(id)` | What the program of a player said of itself when it entered, or when it came back last (`playerBack`), as a table: `kind` (`client`, `gateway` for a player whose game a compatibility gateway let in, or `bot`), `build`, `version`, `game` (the build of its game, or, for a player of a gateway, the name and the build of its client), `locale`, and `capabilities`, where `capabilities[name]` is true for each capability the server retained for the session: `peds-animals-v1` for a game that shows the animals of `peds.place`. `version` is the release of the client as its menu shows it, such as `0.1.2`, and `nil` for a bot, a player of a gateway and a client that is too old to say it. `last_end` is how the last session of the player on this server ended when the player did not end it, one word of [Why a player left](#why-a-player-left), and `nil` otherwise. `capabilities["console-relay-v1"]` is true for a player who came through the relay for a PS5, supplied [until 0.1.1](platforms/ps5.md). A hint for menus and messages, never a proof: the program declares it. `nil` for a player who is not there. |
+| `players.client(id)` | What the program of a player said of itself when it entered, or when it came back last (`playerBack`), as a table: `kind` (`client`, `gateway` for a player whose game a compatibility gateway let in, or `bot`), `build`, `version`, `game` (the build of its game, or, for a player of a gateway, the name and the build of its client), `locale`, and `capabilities`, where `capabilities[name]` is true for each capability the server retained for the session: `peds-animals-v1` for a game that shows the animals of `peds.place`. `version` is the release of the client as its menu shows it, such as `0.1.3`, and `nil` for a bot, a player of a gateway and a client that is too old to say it. `last_end` is how the last session of the player on this server ended when the player did not end it, one word of [Why a player left](#why-a-player-left), and `nil` otherwise. `capabilities["console-relay-v1"]` is true for a player who came through the relay for a PS5, supplied [until 0.1.1](platforms/ps5.md). A hint for menus and messages, never a proof: the program declares it. `nil` for a player who is not there. |
 | `players.mods(id)` | The mods of a player and the files that are loaded in its game, as its client tells them, with what the server did with each. See [The mods of the players](#the-mods-of-the-players). `nil` for a player who is not there. |
 | `players.connection(id)` | A text for the connection the player comes through, the same at each visit, and never its address: a ban can then hold a player who comes back with a new key. `nil` and a reason when it can tell nothing: `shared address`, `not known` or `no such player`. A household or a school shares one: read [Knowing a connection again](server/CONNECTIONS.md) before you use it. |
 | `players.hosted(id)` | Whether the player comes through a hosting provider, as most VPNs do: `true` or `false`, from a file of address ranges that the operator keeps, and never an address. `nil` and a reason when nobody can tell: `not known`, always for a server without the file or behind a tunnel, `shared address` or `no such player`. A sign, never a proof: see [Connections of hosting providers](server/CONNECTIONS.md#connections-of-hosting-providers). |
@@ -932,12 +932,14 @@ end)
   a weapon is shown on the character that gives it, as soon as it begins. These movements take no health,
   and the scripts hear of the hits alone.
 - The body of a player starts when `staff:hurt` takes health from it with the `kind` `melee` or
-  `bullet`: on the screen of that player as on those of the others, with the top of the body alone, so
-  that the player can still walk, guard and strike back. It does not while a menu is open, in a scene, in
-  a seat, in an animation of a resource, on the ground or dead, nor while the player aims, shoots or
-  reloads. The shots of a burst have it start twice a second at most. A server that moves its players by
-  itself in a fight turns it off with a second variable, written like the first: `game.recoil` with the
-  value `off`. It holds from the next blow or shot on.
+  `bullet`: on the screen of that player as on those of the others. A player who stands still makes the
+  movement of the game with the whole body, and has it back at once on a push of the stick or with the
+  fists up. One who walks or guards goes on meanwhile. It lasts a second at most, and a second and a half
+  when blows follow each other. It does not start while a menu is open, in a scene, in a seat, in an
+  animation of a resource, in the air, on the ground or dead, nor while the player runs, strikes, aims,
+  shoots or reloads. The shots of a burst have it start twice a second at most. A server that moves its
+  players by itself in a fight turns it off with a second variable, written like the first:
+  `game.recoil` with the value `off`. It holds from the next blow or shot on.
 
 ### The scale of the damage
 
@@ -2089,7 +2091,7 @@ end)
 
 ### Cars that stand parked
 
-Each game parks its own cars along the streets as well. The players who are near each other see the same ones, unless
+Each game parks its own cars along the streets as well. The players who are near each other share a part of them, unless
 `[cars]` of `server.toml` says `shared_parked = false`:
 
 - The first car that a game shows at a place stands there for all of them, with its parts, its paint and what is broken

@@ -4,6 +4,16 @@ Every release has an entry here and a page in [docs/releases](docs/releases). Ve
 follow [Semantic Versioning](https://semver.org): the protocol stays compatible in both
 directions within a major version, and new protocol features are optional additions.
 
+## 0.1.3 Beta
+
+This version corrects what you see of the other players in a fight.
+[The page of this version](docs/releases/v0.1.3.md) says which file to take.
+
+**In the game**
+
+* The body of a player who is hit no longer twists. It plays the reaction of the game.
+* The weapon of a player who aims while walking no longer hangs down for seconds.
+
 ## 0.1.2 Beta
 
 You see more of what the other players do, their blows included. A host can change the version of a server without closing it: so far, we did that with simulated players inside.
@@ -55,7 +65,7 @@ You see more of what the other players do, their blows included. A host can chan
 * An update installs on a disk in exFAT or FAT32 too. On such a disk, an earlier version cannot install this one: extract it over the old files by hand, once.
 * When a new version does not start, the game says that the one before comes back at the next start, and that there is nothing to do.
 * A crouched player who aims stays low for the others, and their bullets go where they aim.
-* Players who are near each other see the same people walk by and the same cars drive by, once the server and both of them have this version.
+* Players who are near each other share a part of the people who walk by and of the cars that drive by, once the server and both of them have this version.
 * A player on their knees gets up at the end of a gesture. They used to be on straight legs at once.
 * When you come near a player who runs, they show at their place from the first picture.
 * You see as many shots as another player on foot fires, once the server and both of you have this version: one for one, and the whole burst for a burst.
@@ -96,7 +106,7 @@ You see more of what the other players do, their blows included. A host can chan
 * The players of the bridge see the vehicles of the kiwi6 players closer to where they are. The line `guest_shows_in_vehicle_ms` of `gateway.toml` sets it.
 * A new command, `kiwi6-server identifiers`, reads the keys of the players of a compatible client and gives the identifier of each one on your server. With it, the bans of a compatible server can come over.
 * In a crowd, the players of a compatible client no longer see the others stop for seconds when their line is unsteady.
-* Players who are near each other now share their streets. Set `shared_people` and `shared_traffic` of `[environment]` and `shared_parked` of `[cars]` to `false` to leave each player their own.
+* Players who are near each other now share a part of what fills their streets. Set `shared_people` and `shared_traffic` of `[environment]` and `shared_parked` of `[cars]` to `false` to leave each player their own.
 * When a full server restarts, every compatible client that comes back at once gets in. We tried it with 200 simulated players.
 
 **For resources**
