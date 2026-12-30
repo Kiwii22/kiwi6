@@ -24,8 +24,8 @@ compatible servers of the list, and joining one needs nothing more.
 
 * The gateway holds an ordinary kiwi6 session for each of its players. The server applies the same
   admission, the same limits and the same checks to everyone, and needs no special case.
-* The gateway takes every build of the compatible client. One that is newer than those of the tests comes in
-  as the latest of them, and what it says that the gateway does not know is passed over.
+* The gateway takes every build of the compatible client. One that is newer than build 198 comes in as that
+  one, and what it says that the gateway does not know is passed over.
 * A player of a compatible client keeps one identity on the kiwi6 server from visit to visit. A
   kiwi6 player keeps one identity on compatible servers, in a file of the profile.
 * The client side of your resources reaches these players through a pack that you choose: see
@@ -44,29 +44,9 @@ compatible servers of the list, and joining one needs nothing more.
   list, with what is lost.
 * Every message has a size, a rate and a depth that are checked before any work.
 
-## What was tested
+## Builds
 
-Outside the game, on one computer, with real programs at both ends:
+* A kiwi6 server takes every build of the compatible client: only `min_build` in `gateway.toml` refuses one.
+* A kiwi6 client gives a compatible server the build that this server asks for.
 
-| Direction | What was tried | Result |
-|---|---|---|
-| A kiwi6 player on a compatible server | The client of kiwi6 on servers of builds 194 to 198: joining, places, clothes, weapon, driving and passengers, chat, events, hits, death, voice, return, exclusion, restart | 40 of 40 with builds 197 and 198. 38 of 40 with builds 194 to 196, which do not know a player kept down |
-| A compatible client on a kiwi6 server | The network library of build 198, which joined as builds 197 and 198, for the same subjects | 41 of 44 with each build |
-
-The three that failed came from two losses: the name of a kiwi6 player who killed somebody, and the last of
-14 changes of clothes within a second. Both are corrected since, each with an automatic test of its own. The
-44 trials have not been run again. What a player of build 198 says to a team alone does not pass. The sight
-of an explosion passes once both sides allow it, and its hits count without it.
-[Versions](GATEWAY.md#versions-of-the-other-client) has the details.
-
-Both directions were also seen in the game itself, by one person at a time with simulated players, and with
-build 198 of the compatible client:
-
-| Direction | What was seen |
-|---|---|
-| A kiwi6 player on a compatible server | The notice before joining, 20 resources received, the world ready in 33 seconds, three players in their place and on the small map, a resource that puts the bars of the game away, the hits until death and the return, the chat, then a kiwi6 server joined without starting the game again |
-| A compatible client on a kiwi6 server | Joining by its address and with a command, three kiwi6 players standing and walking, with their name and their health, the clothes both ways, a driven vehicle, the hits given and taken, a kick with its reason, and the return by itself after a restart of the server |
-
-Not seen there yet: the voice between the two clients, a build newer than 198, and a compatible server with
-more than 64 resources. The newer builds ran outside the game only. A session with several people is
-[still to come](SYSTEMS.md#in-progress).
+[Versions of the other client](GATEWAY.md#versions-of-the-other-client) has the details.

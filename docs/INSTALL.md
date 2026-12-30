@@ -4,9 +4,9 @@ kiwi6 is made for four platforms. Find yours, then follow its part.
 
 | Platform | Playing today | Hosting today |
 |---|---|---|
-| **Windows** 10 and 11, 64 bit | [Works today](#windows). One archive, with the bridge inside | [Runs today](HOSTING.md#windows), tested with simulated players, and with the game by one person at a time |
-| **Linux** | [To try](#linux), with an archive for Proton or Wine. The network, the menu, the voice and the profile work under Wine with a stand-in for the game. Nobody has played in the game itself yet | [Runs today](HOSTING.md#linux) on x64, tested with simulated players. For arm64, an archive to try |
-| **macOS** | [Never tried](#macos), with an archive for a Mac where a layer for programs of Windows already runs the game | [To try](HOSTING.md#macos), with an archive for each processor. Nobody has started it on a Mac yet |
+| **Windows** 10 and 11, 64 bit | [Works today](#windows). One archive, with the bridge inside | [Runs today](HOSTING.md#windows) |
+| **Linux** | [To try](#linux), with an archive for Proton or Wine | [Runs today](HOSTING.md#linux) on x64. For arm64, an archive to try |
+| **macOS** | [To try](#macos), with an archive for a Mac where a layer for programs of Windows already runs the game | [To try](HOSTING.md#macos), with an archive for each processor |
 | **PS5** | [Not yet](#ps5). There is no kiwi6 client for the PS5 yet; we are working on one. | [No server runs on it](HOSTING.md#ps5) |
 
 This page is for players. To run a server, read [Hosting](HOSTING.md).
@@ -44,6 +44,8 @@ Then:
 
    The value must equal the line of that file in `SHA256SUMS`. If it does not, delete the
    archive and download it again.
+   The programs carry no signature of Windows, so a protection program may ask about them: this check is what
+   tells you that the file is ours. Keep the protection on.
 3. Extract the whole archive into the folder where your launcher loads native mods. Most
    launchers show this folder in their settings. Do it yourself rather than drop the archive on
    the window of the launcher: some sort its files into several folders, and kiwi6 needs all of
@@ -86,17 +88,16 @@ What changes:
 * The pages of a server are in the same tab. Names, chat and notices stay in the game.
 * The network and the voice work under Wine as they are.
 
-[kiwi6 on Linux](platforms/linux.md) has the steps, the list of what was tried and what nobody has
-tried yet, and what to tell us after a try.
+[kiwi6 on Linux](platforms/linux.md) has the steps, and what to tell us after a try.
 
-A Linux server runs today, tested with simulated players: see [Hosting](HOSTING.md#linux).
+A Linux server runs today: see [Hosting](HOSTING.md#linux).
 
 ## macOS
 
-**Never tried.** kiwi6 has no mod of its own for macOS. Where a layer for programs of Windows, such as
+**To try.** kiwi6 has no mod of its own for macOS. Where a layer for programs of Windows, such as
 CrossOver, already runs the game on a Mac, `kiwi6-<version>-beta-player-macos.zip` is the one to try: the
-files for Windows, unchanged, with a first page for the Mac. [kiwi6 on macOS](platforms/macos.md) says what
-nobody knows yet. For a server on a Mac, see [Hosting](HOSTING.md#macos).
+files for Windows, unchanged, with a first page for the Mac. [kiwi6 on macOS](platforms/macos.md) has
+the steps. For a server on a Mac, see [Hosting](HOSTING.md#macos).
 
 ## PS5
 

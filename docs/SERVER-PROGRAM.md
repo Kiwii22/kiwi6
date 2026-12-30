@@ -134,9 +134,8 @@ what passes.
 
 ### Versions of the compatibility client
 
-The gateway was tried without the game, with the network library of builds 197 and 198 of that
-client. It admits the other builds too, without a setting: try a new one before you count on it. What
-such a game says that the gateway does not know is passed over, and the log names its build for the
+The gateway admits every build of that client, without a setting. What
+a game says that the gateway does not know is passed over, and the log names its build for the
 first player, the 10th, the 100th and so on. Only `min_build` refuses a build. When
 your server is busy or does not answer in time, a client of build 198 asks again by itself, and an
 earlier one stops: its player has to try again. [GATEWAY.md](GATEWAY.md) tells what does not

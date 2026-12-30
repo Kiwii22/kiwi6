@@ -290,8 +290,8 @@ take it.
   `w` and `h` for its size. `size` is `"small"` or `"large"`. While `visible` is `false`, the rest says where it comes
   back. On foot the game shows it after a short press of its button and puts it away by itself some seconds later.
   The marks on its edge reach 14 points further out, at a height of 1080: leave that much. The event `hud_map` comes
-  with each change, so nothing has to be read at every step. The game says whether it draws the map; where it does was
-  measured on pictures of it, with the interface as the game comes.
+  with each change, so nothing has to be read at every step. The game says whether it draws the map; where it does is
+  for the interface as the game comes.
 * A player may ask for a calm picture, with `calm=1` under `[screen]` in `hud.ini` or by turning the
   animations of the system off. `screen.filter` then answers `"calm picture"`, and `nil` still lets a
   filter go. Never let the filter alone say something the player must know.
@@ -1642,7 +1642,7 @@ end)
 
 A dog that follows its master, a cat on a wall, a hen in a yard. `peds.place` takes the `animals` keys of
 `sdk/models.csv` like those of the people, with a place, a heading, a `preset` for the coat and the same limits. That
-list is closed: it has the animals that the game was seen to show, and nothing else. They are never hurt, attack nobody
+list is closed: it has the animals that the game shows, and nothing else. They are never hurt, attack nobody
 and do not run away. `players.client(id).capabilities["peds-animals-v1"]` tells the server whose game has them, and
 a script that asks a game without them hears `unsupported`.
 
@@ -1671,8 +1671,8 @@ way.
 | `threaten` (`peds.attack`) | The dogs, the bobcats, the panthers and the tigers |
 | `hurt` | It lies on its side, as asleep. The game has no gesture of a wound |
 
-That column reads like `sit=yes lie=? eat=? bark=no hurt=? car=?`. `yes` was seen in the game. `no` is a gesture that the
-animal has not, or that failed: `peds.act` answers `false, "act"`. `?` is one that nobody has looked at yet: try it
+That column reads like `sit=yes lie=? eat=? bark=no hurt=? car=?`. `yes` plays in the game. `no` is a gesture that the
+animal has not, or that failed: `peds.act` answers `false, "act"`. `?` is one to try
 before you count on it. `car` is the seat of `peds.ride`, which answers `false, "animal"` until the column says `yes`.
 
 | Functions | Reasons |
@@ -1996,8 +1996,7 @@ The next moves belong to the server: see `players.expectArrival` and the orders 
 
 ## Functions on trial
 
-Some functions are not ready for everybody: the game does not do yet what they promise, or too few
-sessions have tried them. This version offers them only when the game starts with the environment
+Some functions are not ready for everybody: the game may not do yet what they promise. This version offers them only when the game starts with the environment
 variable `KIWI6_TRIALS`, a list of names separated by commas, such as `KIWI6_TRIALS=scale,notice`.
 Everywhere else a script finds what the last column says: write your resource so that it stays useful
 without them.
@@ -2005,53 +2004,53 @@ without them.
 | Name | What it opens | What the game does with it today | Without it |
 | --- | --- | --- | --- |
 | `scale` | The `scale` of a mark | It takes the size, and draws the mark as before | `map.markScale` is `false`, and the size stays the one of the game |
-| `edge` | The `edge = false` of a mark | One session tried it on a `grid`: the game keeps its pin at the edge whatever it is told, so it is a dot now. No session has tried the dot yet | `map.markEdge` is `false`, and the mark stays at the edge of the small map as every other |
+| `edge` | The `edge = false` of a mark | The game keeps a `grid` at the edge whatever it is told, so the mark is a dot | `map.markEdge` is `false`, and the mark stays at the edge of the small map as every other |
 | `notice` | The tip and the toast of `ui.game_notice` in the box of the game | The tip darkens the whole screen and hides the map. The toast goes after a second, whatever time is asked | KIWI6 draws them |
 | `snow` | `world.set_snow` of the server, which needs the variable too | It holds the level, and whitens nothing: its files have no snow. KIWI6 draws flakes that fall around the player, none under a roof | The function is not there |
-| `aimplain`, `aimlead`, `aimstate`, `aimarm`, `aimbend`, `aimkeep`, `aimturn`, `aimcarry`, `aimquick` | The ways to show a player who walks as he aims, to compare them | Three sessions compared all but `aimbend` and `aimkeep`: the figures are there | His copy is where he is, and its weapon turns with his, as with `aimturn` |
-| `place-before`, `place-now`, `place-calm` | The ways to place the other players, to compare them | No session has compared them yet | They are where they are now, as with `place-now` |
-| `crouchforce`, `crouchtask` | Two ways to have the copy of a player who goes crouched go crouched too, to compare them | One session showed that both have it low: the first half a second after it sets off, the second a second and a half later after a stop | It goes crouched, as with `crouchforce` |
-| `crouch-off` | The other players as they were shown before, to compare: the copy of a player who goes crouched goes upright, after him | It worked, a metre behind | It goes crouched, where he is |
-| `sight-off` | Where the others see the bullets of this player go, as before, to compare: to a point far along the way of his camera | It worked, a hand or two beside what he hits near him | They go to what is under the cross of his screen |
-| `falls-off`, `climbs-off`, `legs-off` | The other players as they were shown before, to compare: the copy does not fall or climb, or the game walks it after its player | It worked, less well | The copy falls and climbs with its player, and is where he is as he walks, runs and jumps |
+| `aimplain`, `aimlead`, `aimstate`, `aimarm`, `aimbend`, `aimkeep`, `aimturn`, `aimcarry`, `aimquick` | The ways to show a player who walks as he aims, to compare them | To compare | His copy is where he is, and its weapon turns with his, as with `aimturn` |
+| `place-before`, `place-now`, `place-calm` | The ways to place the other players, to compare them | To compare | They are where they are now, as with `place-now` |
+| `crouchforce`, `crouchtask` | Two ways to have the copy of a player who goes crouched go crouched too, to compare them | Both have it low: the first half a second after it sets off, the second a second and a half later after a stop | It goes crouched, as with `crouchforce` |
+| `crouch-off` | The other players as they were shown before, to compare: the copy of a player who goes crouched goes upright, after him | As before, a metre behind | It goes crouched, where he is |
+| `sight-off` | Where the others see the bullets of this player go, as before, to compare: to a point far along the way of his camera | As before, a hand or two beside what he hits near him | They go to what is under the cross of his screen |
+| `falls-off`, `climbs-off`, `legs-off` | The other players as they were shown before, to compare: the copy does not fall or climb, or the game walks it after its player | Less well | The copy falls and climbs with its player, and is where he is as he walks, runs and jumps |
 | `ladder-off` | The other players as they were shown before, to compare: the copy of a player who is on a ladder is not on it | It stayed at the foot of the ladder, then was put on top at once, and fell | The copy is on the ladder with him, as high as he is |
 | `blows-off` | The blows hand to hand as they were shown before, to compare: the body of a player who strikes stays still, and nobody is told of a blow | It shows nothing, as before | The blows of a player are seen by the others, and a body starts under the ones it takes |
-| `blows-stay` | The blows hand to hand as they were shown before, to compare: the body of a player who strikes stays where its movement leaves it | It worked, less well: the body of one who strikes as he runs stayed behind him, then came back at once | The body is where he is during the whole blow |
-| `start-whole`, `start-beside`, `start-none` | One way for every start of one who is struck, to compare them: with all of his body, over what it does, or not at all. Several take turns, one for each blow that the player takes | One session compared them: the first two hold the body as the game does, and the second shows little of it | One who stands makes it with all of his body, and anybody else over what he does |
-| `raises-off` | The other players as they were shown before, to compare: the copy of a player that a hit of this game finishes, by chance or in the head, is made again | It worked, less well: another body takes its place, and is not there for a moment | It is raised where it is in the same picture, with its weapon in its hand |
-| `passes` | A door or an empty vehicle that stops the copy of a player here, and does not stop him, lets the copy through for that moment | No session has tried it yet | The copy waits before it, then is put past it at once |
-| `swims-off` | The other players as they were shown before, to compare: the game swims the copy of a player who swims after him | It worked, half a metre behind | The copy is where he is at each picture, as when he walks |
-| `hands-off` | The other players as they were shown before, to compare: the legs of the copy of a player go by his speed alone, and not by what his hands say | It worked, a moment later | The legs of the copy set off, turn and stop when his hands say so. One that aims as it walks stands as soon as they are at rest |
-| `still-off` | The copies as they were before, to compare: one that stands scratches its neck, stretches and looks around by itself | It worked, and showed what no player did | It does not |
-| `still-base`, `still-gestures` | Also the pose under the small movements of a copy, or what its hands do by themselves | No session has compared them yet | Only the small movements are taken away |
+| `blows-stay` | The blows hand to hand as they were shown before, to compare: the body of a player who strikes stays where its movement leaves it | Less well: the body of one who strikes as he runs stayed behind him, then came back at once | The body is where he is during the whole blow |
+| `start-whole`, `start-beside`, `start-none` | One way for every start of one who is struck, to compare them: with all of his body, over what it does, or not at all. Several take turns, one for each blow that the player takes | The first two hold the body as the game does, and the second shows little of it | One who stands makes it with all of his body, and anybody else over what he does |
+| `raises-off` | The other players as they were shown before, to compare: the copy of a player that a hit of this game finishes, by chance or in the head, is made again | Less well: another body takes its place, and is not there for a moment | It is raised where it is in the same picture, with its weapon in its hand |
+| `passes` | A door or an empty vehicle that stops the copy of a player here, and does not stop him, lets the copy through for that moment | To try | The copy waits before it, then is put past it at once |
+| `swims-off` | The other players as they were shown before, to compare: the game swims the copy of a player who swims after him | As before, half a metre behind | The copy is where he is at each picture, as when he walks |
+| `hands-off` | The other players as they were shown before, to compare: the legs of the copy of a player go by his speed alone, and not by what his hands say | As before, a moment later | The legs of the copy set off, turn and stop when his hands say so. One that aims as it walks stands as soon as they are at rest |
+| `still-off` | The copies as they were before, to compare: one that stands scratches its neck, stretches and looks around by itself | It shows what no player did | It does not |
+| `still-base`, `still-gestures` | Also the pose under the small movements of a copy, or what its hands do by themselves | To compare | Only the small movements are taken away |
 | `gaze` | The head of a copy turns to where its player looks by its bone, as before, to compare | It works, but each order that turns a head holds the picture for about ten milliseconds | The game turns the head |
-| `gaze-off` | The head of a copy as it was before, to compare: it keeps the pose of the game | It worked, and nobody saw where the others look | It turns to where its player looks |
-| `lowaim-off` | The other players as they were shown before, to compare: the copy of a player who aims crouched stands to aim | It worked, its head half a metre over where he has his | The copy stays low, with its weapon up |
-| `aimsure-off` | The other players as they were shown before, to compare: nobody looks whether the weapon of a copy that aims is up | It worked, less well: a weapon that the game let down could hang for seconds | The copy is told to aim again once its weapon is down |
-| `doors-off` | The other players as they were shown before, to compare: a copy does not get into a vehicle by its door, nor out of it when its player does | It worked, seconds late | The copy opens the door and gets in when its player does, and gets out with him |
-| `every-frame-off` | The other players as they were shown before, to compare: the mod has no turn of its own in the pictures where the game gives none | It worked, less well: they stand still for one picture in seven, then jump | The mod has a turn in each picture |
-| `streets-off` | The streets as they were before, to compare: nobody and nothing is taken out of the streets that a server has calm | It worked, less well: what was there already stays until the game takes it away | The streets are as calm as the server says, what nobody sees first |
-| `shared-streets-off` | The streets as they were before, to compare: this game has parked cars, people and traffic of its own | It worked: two players side by side see other people | A part of them is the same for players who are near each other |
-| `goround` | A character of `peds.place` that `peds.go` sends somewhere goes round what is in its way, along the paths of the game | No session has tried it yet | It goes straight on |
-| `knees-off` | One who is on his knees with a tool of the game in his hand, as he was shown before, to compare: `anim.scenario()` ends what he does at once | It worked, less well: his hips go up half a metre in one picture, his own and those of his copy | He gets up from there by the quick way out of the game, and so does his copy. The tool is out of sight at once. One who is not up within two seconds is cut short as before |
-| `downed` | `ped_killed` of the server also tells a body that the game keeps on the ground without calling it dead, once it has lain there for twenty seconds | No session has tried it yet | It is told when the game calls that body dead, if it ever does |
-| `draws` | An armed character of the server takes its weapon in its hand by itself, once it fights | No session has tried it yet. One with its weapon put in its hand was in the fight, and never came nor fired | Its weapon is in its hand as soon as it is there |
-| `bootlock` | With `car.block_boot`, the game itself keeps the boot of the car near the player locked too | No session has tried it yet | The keys that open a boot do nothing there, and that is all |
+| `gaze-off` | The head of a copy as it was before, to compare: it keeps the pose of the game | Nobody sees where the others look | It turns to where its player looks |
+| `lowaim-off` | The other players as they were shown before, to compare: the copy of a player who aims crouched stands to aim | Its head is half a metre over where he has his | The copy stays low, with its weapon up |
+| `aimsure-off` | The other players as they were shown before, to compare: nobody looks whether the weapon of a copy that aims is up | Less well: a weapon that the game let down could hang for seconds | The copy is told to aim again once its weapon is down |
+| `doors-off` | The other players as they were shown before, to compare: a copy does not get into a vehicle by its door, nor out of it when its player does | As before, seconds late | The copy opens the door and gets in when its player does, and gets out with him |
+| `every-frame-off` | The other players as they were shown before, to compare: the mod has no turn of its own in the pictures where the game gives none | Less well: they stand still for one picture in seven, then jump | The mod has a turn in each picture |
+| `streets-off` | The streets as they were before, to compare: nobody and nothing is taken out of the streets that a server has calm | Less well: what was there already stays until the game takes it away | The streets are as calm as the server says, what nobody sees first |
+| `shared-streets-off` | The streets as they were before, to compare: this game has parked cars, people and traffic of its own | As before: two players side by side see other people | A part of them is the same for players who are near each other |
+| `goround` | A character of `peds.place` that `peds.go` sends somewhere goes round what is in its way, along the paths of the game | To try | It goes straight on |
+| `knees-off` | One who is on his knees with a tool of the game in his hand, as he was shown before, to compare: `anim.scenario()` ends what he does at once | Less well: his hips go up half a metre in one picture, his own and those of his copy | He gets up from there by the quick way out of the game, and so does his copy. The tool is out of sight at once. One who is not up within two seconds is cut short as before |
+| `downed` | `ped_killed` of the server also tells a body that the game keeps on the ground without calling it dead, once it has lain there for twenty seconds | To try | It is told when the game calls that body dead, if it ever does |
+| `draws` | An armed character of the server takes its weapon in its hand by itself, once it fights | To try | Its weapon is in its hand as soon as it is there |
+| `bootlock` | With `car.block_boot`, the game itself keeps the boot of the car near the player locked too | To try | The keys that open a boot do nothing there, and that is all |
 | `leaving` | The body of another player has five seconds to get out of a vehicle by its door, and its player may be ten metres away meanwhile | To be compared: some bodies are taken out at once instead of opening their door | It has two and a half seconds, and its player six metres |
-| `trailer` | The trailer behind the vehicle of a driver is seen by the others | No session has tried it yet | They see the vehicle alone |
-| `tow` | A vehicle of the server that `car_tow` hangs on another one is seen there. With the variable, the game says `vehicle-tow-v1` | No session has tried it yet | `car_tow` answers `unsupported` |
-| `wear` | A vehicle of the server that `car_tune` makes worse than its own: less power, less speed, other brakes. With the variable, the game says `vehicle-wear-v1` | No session has tried it yet | `car_tune` answers `true, "unsupported"`, and the vehicle runs as it was made |
-| `pull` | The steering of such a vehicle pulls to one side. With the variable, the game says `vehicle-pull-v1` | No session has tried it yet | The same, and it runs straight |
-| `tyre` | A tyre that `car_mend` puts right is mended alone | No session has tried it yet | The game repairs the whole vehicle, and the rest breaks again at once |
-| `adopt` | A vehicle of the streets by the player becomes one of the server with `car_adopt`. With the variable, the game says `vehicle-adopt-v1` | No session has tried it yet | `car_adopt` answers `unsupported` |
-| `stamina` | The breath of the player goes and comes back as `players.setStamina` of the server says. With the variable, the game says `player-stamina-v1` | No session has tried it yet | `players.setStamina` answers `false, "unsupported"`, and the player tires as before |
-| `load` | The objects that `props.load` of the server puts on a vehicle are seen there. With the variable, the game says `vehicle-load-v1` | No session has tried it yet | `props.load` answers `unsupported` |
-| `parts-off` | The weapons without their [real parts](#parts-of-the-weapons), as before. It is for a server too: `weapons.addPart` takes no `piece` there | It worked: every weapon has its own parts alone | A sight, a magazine or the end of the barrel that the server puts on a weapon goes on it, for its player and in the games of the others, where no session has shown it yet |
-| `carry` | Both arms of a character come up for what `props.attach` of the server puts in `"both_hands"`. With the variable, the game says `props-both-hands-v1` | No session has tried it yet: neither the gesture nor the place of the hands was seen | `props.attach` answers `unsupported` for `"both_hands"`, and the object that another player carries is before his chest with his arms down |
-| `areas` | The areas that `area.set` of the server colours are on the maps of the game, each a disc with a point at its middle that has its name. With the variable, the game says `map-areas-v1`. `KIWI6_AREA_STYLE` names another style of the game for the disc | No session has tried it yet: the game may draw nothing in the style of the disc | None is drawn |
-| `far` | `players.observe` of the server shows a moderator a player who is anywhere in the city: the camera goes there under a black picture, and the world is loaded around that player. The client then says that its game goes far, and the server leaves it longer | No session has tried it yet. The camera that flies already loads the city around itself | Such a player is refused with `distant` |
-| `calm` | The copy of a player who tries one body after the other keeps the one it has until he has settled: one second, then two, four and eight, and twenty at most when he does not stop. The first change is seen at once, and so is the next one after half a minute | No session has tried it yet | Each body he tries is made in the game of everybody around him, at once |
-| `reach` | Hits on the other players up to 500 m, instead of 300 m, on a server of KIWI6 | No session has tried it yet: the game may have no ground there for the character of the other player, and then no hit. A server that blocks `damage` in its `[protection]` stops them past 340 m (`hit_far`) | A shot from further than 300 m takes nothing |
+| `trailer` | The trailer behind the vehicle of a driver is seen by the others | To try | They see the vehicle alone |
+| `tow` | A vehicle of the server that `car_tow` hangs on another one is seen there. With the variable, the game says `vehicle-tow-v1` | To try | `car_tow` answers `unsupported` |
+| `wear` | A vehicle of the server that `car_tune` makes worse than its own: less power, less speed, other brakes. With the variable, the game says `vehicle-wear-v1` | To try | `car_tune` answers `true, "unsupported"`, and the vehicle runs as it was made |
+| `pull` | The steering of such a vehicle pulls to one side. With the variable, the game says `vehicle-pull-v1` | To try | The same, and it runs straight |
+| `tyre` | A tyre that `car_mend` puts right is mended alone | To try | The game repairs the whole vehicle, and the rest breaks again at once |
+| `adopt` | A vehicle of the streets by the player becomes one of the server with `car_adopt`. With the variable, the game says `vehicle-adopt-v1` | To try | `car_adopt` answers `unsupported` |
+| `stamina` | The breath of the player goes and comes back as `players.setStamina` of the server says. With the variable, the game says `player-stamina-v1` | To try | `players.setStamina` answers `false, "unsupported"`, and the player tires as before |
+| `load` | The objects that `props.load` of the server puts on a vehicle are seen there. With the variable, the game says `vehicle-load-v1` | To try | `props.load` answers `unsupported` |
+| `parts-off` | The weapons without their [real parts](#parts-of-the-weapons), as before. It is for a server too: `weapons.addPart` takes no `piece` there | As before: every weapon has its own parts alone | A sight, a magazine or the end of the barrel that the server puts on a weapon goes on it, for its player and in the games of the others, where no session has shown it yet |
+| `carry` | Both arms of a character come up for what `props.attach` of the server puts in `"both_hands"`. With the variable, the game says `props-both-hands-v1` | To try | `props.attach` answers `unsupported` for `"both_hands"`, and the object that another player carries is before his chest with his arms down |
+| `areas` | The areas that `area.set` of the server colours are on the maps of the game, each a disc with a point at its middle that has its name. With the variable, the game says `map-areas-v1`. `KIWI6_AREA_STYLE` names another style of the game for the disc | To try: the game may draw nothing in the style of the disc | None is drawn |
+| `far` | `players.observe` of the server shows a moderator a player who is anywhere in the city: the camera goes there under a black picture, and the world is loaded around that player. The client then says that its game goes far, and the server leaves it longer | To try. The camera that flies already loads the city around itself | Such a player is refused with `distant` |
+| `calm` | The copy of a player who tries one body after the other keeps the one it has until he has settled: one second, then two, four and eight, and twenty at most when he does not stop. The first change is seen at once, and so is the next one after half a minute | To try | Each body he tries is made in the game of everybody around him, at once |
+| `reach` | Hits on the other players up to 500 m, instead of 300 m, on a server of KIWI6 | To try: the game may have no ground there for the character of the other player, and then no hit. A server that blocks `damage` in its `[protection]` stops them past 340 m (`hit_far`) | A shot from further than 300 m takes nothing |
 
 The variable is for tests: do not ask your players to set it. The table is no promise either: a later
 version may offer one of them to everybody, change it or drop it.

@@ -24,8 +24,6 @@ One setting on each side is enough.
 
 ## Versions of the other client
 
-[What was tested](BRIDGE.md#what-was-tested) has the builds and the results.
-
 **A KIWI6 client on a compatible server**
 
 - It states build 195 first. A server that admits another build alone names it in its refusal:
@@ -115,9 +113,7 @@ it was made.
 ## What crosses between the games
 
 Players of the two clients meet on a KIWI6 server with a bridge, or on a compatible server. This holds
-on both, unless a line says otherwise. Three lines were tested outside the game only: the vehicles that a
-compatible server makes, the vehicle that a resource gives near a compatible player, and the marks on the
-ground.
+on both, unless a line says otherwise.
 
 | What | How it crosses |
 |---|---|

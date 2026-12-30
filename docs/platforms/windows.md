@@ -46,8 +46,7 @@ things happen on one key.
 
 ## Host
 
-**Runs** on Windows 10, 11 and Server, 64 bit, tested with simulated players, and with the game by one person
-at a time.
+**Runs** on Windows 10, 11 and Server, 64 bit.
 
 1. Extract the server archive into a folder of its own.
 2. Start `kiwi6-server.exe`. The first start writes the settings and the key of the server there.

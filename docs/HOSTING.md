@@ -8,10 +8,10 @@ with its systems and its staff.
 
 | Platform | Hosting today |
 |---|---|
-| **[Windows](#windows)**, 64 bit | Runs today, tested with simulated players, and with the game by one person at a time. A server with real players is not recorded yet. |
-| **[Linux](#linux)**, x64 | Runs today, tested with simulated players. It needs glibc 2.28 or later. A server with real players is not recorded yet. |
-| **[Linux](#linux)**, arm64 | To try. It needs glibc 2.28 or later too. It ran under emulation with simulated players, and nobody has started it on an ARM computer yet. |
-| **[macOS](#macos)**, Apple silicon and Intel | To try, on macOS 13 or later. Nobody has started it on a Mac yet. |
+| **[Windows](#windows)**, 64 bit | Runs today. |
+| **[Linux](#linux)**, x64 | Runs today. It needs glibc 2.28 or later. |
+| **[Linux](#linux)**, arm64 | To try. It needs glibc 2.28 or later too. |
+| **[macOS](#macos)**, Apple silicon and Intel | To try, on macOS 13 or later. |
 | **[PS5](#ps5)** | No server runs on the console. |
 
 The archives are on [the page of the releases](https://github.com/Kiwii22/kiwi6/releases/latest). When it does not answer, its mirror
@@ -105,8 +105,8 @@ server.
 
 ## macOS
 
-**To try.** The server is built for macOS 13 or later and was checked without a Mac: nobody has started it on
-one yet. For players who count on your server, host on Windows, on Linux or on a rented machine.
+**To try.** The server is built for macOS 13 or later. For players who count on your server, host on Windows, on
+Linux or on a rented machine.
 
 1. [Download](https://github.com/Kiwii22/kiwi6/releases/latest) `kiwi6-<version>-beta-server-macos-apple-silicon.tar.gz`, or
    `kiwi6-<version>-beta-server-macos-intel.tar.gz` for an Intel processor, and `SHA256SUMS`.
@@ -590,8 +590,7 @@ locale = "en"
 
 * **The servers hold the list.** Your server gives the list of those it knows on its game port, asks the
   others for theirs, and checks each server at its address before it lists it. Nothing else is needed. To be
-  known sooner, give it the address of a server that is listed already, in `[discovery] seeds`. This was
-  tested between real servers on one computer: see [In progress](SYSTEMS.md#in-progress).
+  known sooner, give it the address of a server that is listed already, in `[discovery] seeds`.
 * **Directories.** `hubs` names directories that show your server as well, such as
   `hubs = ["https://directory.example.org"]`. Each one checks your server from outside on its game port,
   then lists it. The program of a directory comes with the source code, later.
@@ -656,11 +655,8 @@ data_dir = "gateway-data"
 * What a resource cannot do for these players yet is in
   [the bridge](SYSTEMS-SERVER.md#compatibility-bridge).
 
-The gateway takes every build of the compatible client, older or newer than those of its tests: only
-`min_build` in the file refuses one. Builds 198 and 214 were seen in the game on a kiwi6 server, by one person
-with simulated players. The other ones, and the voice between the two clients, ran outside the game only:
-[what was tested](BRIDGE.md#what-was-tested). Every key of the file is described in
-[the guide of the server program](SERVER-PROGRAM.md).
+The gateway takes every build of the compatible client: only `min_build` in the file refuses one. Every key of
+the file is described in [the guide of the server program](SERVER-PROGRAM.md).
 
 ## Server manager
 

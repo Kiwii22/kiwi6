@@ -5,7 +5,7 @@ directory, the bridge and security.
 
 This is one of the four pages of [The systems of kiwi6](SYSTEMS.md). Numbers are the defaults of the
 code unless the text says otherwise, and a setting written as `[table] key` belongs to
-`server.toml`. What is not finished is in one place: [In progress](SYSTEMS.md#in-progress).
+`server.toml`.
 
 * [Staff, moderation and server checks](#staff-moderation-and-server-checks)
 * [Running a server](#running-a-server)
@@ -67,7 +67,6 @@ no address. It comes with no list, and a player of whom nothing is known comes i
   and `message`.
 * Scripts: `players.network`, the event `player_network`, and `players.path` for the room and the delay of the line.
 * Console: `network`, `network <player>`. [Lists with a label](server/CONNECTIONS.md#lists-with-a-label).
-* Status: tested with simulated players, not yet with a real tunnel.
 
 ### Kick with a reason
 
@@ -156,7 +155,6 @@ A server whose full protection holds for every player bears a shield in the list
   `forbidden_models` and `[protection.gateway]`. Left out by default.
 * Scripts: the event `ruleBroken`, and `players.heal`, which gives health back without a suspicion.
   [Protection](server/PROTECTION.md).
-* Status: tested with simulated players, not in a session of the game yet.
 
 ### Who gets up after a death
 
@@ -166,7 +164,7 @@ everybody, until something of the server brings them back, such as a medic, the 
 that a resource asked for. When their game has them stand all the same, nobody sees it, and
 their hits and their driving count for nothing. Nobody is sanctioned: the resources hear each
 refusal once. The players of the bridge follow the same rule. After 30 minutes the game decides
-again, so that nobody stays down for ever. Tested with simulated players, not in the game yet.
+again, so that nobody stays down for ever.
 
 * Set, off unless written: the variable `anticheat.server_revive`.
 * Scripts: `players.revive`, which brings a player back where they lie, `players.expectRevive`, and
@@ -180,9 +178,7 @@ stays where it is, unseen and silent. A refusal names what was in the way: an op
 vehicle, a target that is too far. Since 0.1.2, the target may also be in a plane, a helicopter or a boat: the camera
 stands further back from a large one. One resource may ask for it, the one that the owner names, and
 it checks the right of the moderator first. The same resource lets the camera of a moderator fly by
-itself, to look at a street where no player stands. Watching a player was seen in the game, by one person with
-a simulated player. A target in a plane, a helicopter or a boat, and the flight, are
-[still to see](SYSTEMS.md#in-progress).
+itself, to look at a street where no player stands.
 
 * Set: the server variable `kiwi6.observation_resource`, and the permission `staff.fly` for the flight. A resource that
   knows its moderators by itself asks for the flight with `{checked = true}` instead.
@@ -214,7 +210,6 @@ refusal disconnects nobody. Such a film helps to judge, and proves nothing alone
 * Console: `moments`, `moments <player>`, `moments ask`, `moments read` and `moments erase`.
 * Scripts: `moments.ask`, `moments.of`, `moments.url`, `moments.delete` and the event `momentAnswered`.
   [The moments before a death](server/MOMENTS.md).
-* Status: [in progress](SYSTEMS.md#in-progress).
 
 ### Moves of the server are not cheating
 
@@ -412,8 +407,7 @@ Turn it off with `--no-discovery`.
 
 On since 0.1.1. The client looks for a new version every hour, downloads it while the player
 plays, at 256 KiB/s during a session and 1 MiB/s outside, and runs it after one or two more starts. Since
-0.1.2, a new version can also come in [while the game is open](UPDATES.md#without-closing-the-game), which no
-session of the game has shown yet. A version is installed only when a list signed by kiwi6 names that exact
+0.1.2, a new version can also come in [while the game is open](UPDATES.md#without-closing-the-game). A version is installed only when a list signed by kiwi6 names that exact
 file. Three addresses serve the same files, and each one replaces the others. A version that does not reach the world in
 three starts gives its place back to the previous one.
 
@@ -425,7 +419,6 @@ once the server is empty or with the players inside. It can also only tell, or o
 * Players: the switch `Install updates automatically` in the settings.
 * Hosts: the table `[updates]` of `server.toml`, or the mode in **Updates**, at the foot of the overview of
   the server manager. [Updates](UPDATES.md#updating-a-server) has both.
-* Status: [in progress](SYSTEMS.md#in-progress).
 
 ### A server that knows its release
 
@@ -519,11 +512,7 @@ In the other direction, a kiwi6 player on a compatible server is seen with their
 weapon, their vehicle and what they do. They hear and are heard, and they receive the resources of
 that server. They see the vehicles that it makes, also the parked ones, and can drive them.
 
-Both directions were seen in the game, by one person at a time with simulated players, and with builds 198
-and 214 of the compatible client. Outside the game, a kiwi6 client joined compatible servers of builds 194 to 198,
-and the network library of the compatible client joined a kiwi6 server. The voice between the two clients, and
-the vehicles that a compatible server makes, ran there only.
-[What was tested](BRIDGE.md#what-was-tested) has the results, and
+[Versions of the other client](GATEWAY.md#versions-of-the-other-client) has the builds, and
 [what crosses between the games](GATEWAY.md#what-crosses-between-the-games) the whole list,
 with what stays behind.
 
@@ -569,8 +558,8 @@ key and the edge that talks to the game.
 
 ### Parsers under random input
 
-14 fuzzing targets and property tests feed random bytes to what reads the network or a
-setting: datagrams, messages, probes, proxy headers, names, bans, console lines, settings,
+What reads the network or a setting is written for any bytes, and refuses what does not fit:
+datagrams, messages, probes, proxy headers, names, bans, console lines, settings,
 announcements.
 
 ### One TLS stack

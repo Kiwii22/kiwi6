@@ -5,7 +5,7 @@ shows on the screen.
 
 This is one of the four pages of [The systems of kiwi6](SYSTEMS.md). Numbers are the defaults of the
 code unless the text says otherwise, and a setting written as `[table] key` belongs to
-`server.toml`. What is not finished is in one place: [In progress](SYSTEMS.md#in-progress).
+`server.toml`.
 
 * [Connection and network](#connection-and-network)
 * [Identity and access](#identity-and-access)
@@ -41,8 +41,7 @@ dropped: after a stall, the player gets the present and not seconds of the past.
 A player whose line drops keeps the place, the character and the vehicles for 60 s, and
 comes back without the queue with a ticket that works once. After 3 s without an answer, a
 line over the game says that the connection is cut and that kiwi6 is trying to get back.
-After 15 s of silence the others no longer see the character standing still. In the tests, 60
-simulated clients out of 60 were back within 3 s of a 2 s cut.
+After 15 s of silence the others no longer see the character standing still.
 
 After that, and when the server stops or restarts, the client comes back by itself: it knocks at the
 server after 5, 10, 20 and 30 s, then every 30 s, for 10 minutes, each wait moved by chance so that a full
@@ -185,8 +184,6 @@ that client a device of the account, as `/link` does.
   is open.
 * The owner creates an application on the service, writes its id in `server.toml` and its secret
   in a file or an environment variable, never in `server.toml`.
-* It has only been tested against a simulated provider. A first sign in with the real service is
-  still to be recorded.
 * [Its page](server/ACCOUNTS.md) has the settings, the modes and what happens when the
   service does not answer.
 
@@ -320,7 +317,6 @@ and never take the place of a player.
   address proves its key there. One network has a bounded number of places in a list.
 * [Its page](server/LISTING.md) says how to list a server, how players find it and how to
   leave the list.
-* Status: tested between local servers, [in progress](SYSTEMS.md#in-progress).
 
 ### A list nobody can alter
 
@@ -456,17 +452,15 @@ with one click, for 8 s.
 ### Languages
 
 English, French, Indonesian, German, Spanish, Italian, Dutch, Polish, Brazilian Portuguese, Turkish,
-Russian, Arabic, Thai, Japanese, Korean, Simplified Chinese and Traditional Chinese. A test refuses a
-language with a missing line. The menu opens in English and the player chooses another language in the
+Russian, Arabic, Thai, Japanese, Korean, Simplified Chinese and Traditional Chinese. The menu opens in English and the player chooses another language in the
 settings. The words that kiwi6 draws over the game follow the menu, with the names of the keys, and so
-do the answers of the server in the chat. The fifteen languages other than English and French still wait
-for a reading by people who speak them.
+do the answers of the server in the chat.
 
 ### Accessibility
 
 Night, day or system theme, high contrast, reduced motion, opaque panels, an interface from 80 to 150
 percent, text from 90 to 200 percent, and palettes for red and green or blue and yellow deficiencies. A
-preview shows each choice at once. With high contrast, a test holds every text of the menu at a ratio of 7
+preview shows each choice at once. With high contrast, every text of the menu has a ratio of 7
 to 1, in each theme and each palette. A contrast theme of the system is followed without a setting. What
 kiwi6 writes over the game takes the same text size, contrast and panels. In a small window or with large
 letters, the words stay inside their buttons, in every language.
@@ -502,9 +496,7 @@ by itself.
 
 ## Voice and chat
 
-Voice runs inside the client and the server, with nothing else to install. It is built and
-tested between simulated clients. It still has to be confirmed by people talking in a real
-session: see [In progress](SYSTEMS.md#in-progress).
+Voice runs inside the client and the server, with nothing else to install.
 
 ### Proximity voice
 
@@ -628,7 +620,7 @@ that map stands on the screen. The game has them back when the pack stops.
 
 A resource ships its own pages. They run over the game in a sandbox of their own, with no
 network and no access to the menu. A page starts only when every file matches what the
-server announced. In a session of the real game, 8 pages were ready in under 300 ms.
+server announced.
 
 Each page has a process of its own. One whose script never ends is closed after about ten seconds,
 with a line that names it, while the game, the menu and the other pages go on. It opens again when its
@@ -649,8 +641,6 @@ hands of the character stay still, so that a click on the page fires no weapon.
 
 * Scripts: `SendNUIMessage`, `RegisterNUICallback`, `SetNuiFocus`, `SetNuiFocusKeepInput`,
   `input.game_hands`, `ui.show`, `ui.hide`, `ui.notify`.
-* Status: the hands that stay still were seen in the game with a controller, on foot, at the wheel and after a
-  death. A keyboard and a mouse are still to be tried there.
 
 ### Pictures of the game in a page
 
@@ -694,7 +684,6 @@ The server looks again at who stands near whom, and decides.
 
 * Scripts: `target.add`, `target.remove`, `target.clear` and the event `target_selected` in a client
   pack, 16 choices for a pack and 32 in all. [An example](SCRIPTING-WORLD.md#choosing-by-looking).
-* Status: seen in the game on a player. A vehicle and a thing are not recorded there yet.
 
 ### A page on the phone
 

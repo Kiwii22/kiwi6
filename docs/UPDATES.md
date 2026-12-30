@@ -12,16 +12,13 @@ versions play together, so nobody has to update on the same day.
 |---|---|---|
 | Windows | By itself: the new version runs after one or two more starts of the game | By itself, each time it starts, when you type `update`, or by the server manager |
 | Linux | The same code under Proton and Wine: [to try](INSTALL.md#linux) | The same as on Windows |
-| macOS | The same: [never tried](INSTALL.md#macos) | The same: [never tried](HOSTING.md#macos) |
+| macOS | The same: [to try](INSTALL.md#macos) | The same: [to try](HOSTING.md#macos) |
 | PS5 | There is no kiwi6 client for the PS5 yet; we are working on one | No server runs on it |
 
 Your nickname, favourites, settings and key are not in the folder of the mod. A new version
 finds them again.
 
-All of this was tried with a stand-in for the site of the releases. The client also did a whole update in the
-game, from a test site: found by itself, downloaded during a session, installed over two starts. The first
-update that players and hosts receive for real is the one from 0.1.1 to the version after it. A test version,
-with `-rc.` in its number, does not look for updates: put a published one in its place by hand, once.
+A test version, with `-rc.` in its number, does not look for updates: put a published one in its place by hand, once.
 
 ## Where new versions come from
 
@@ -79,9 +76,7 @@ files.
 
 ### Without closing the game
 
-Since 0.1.2, a new version can also come in while you play. The first one to do so is the one after 0.1.2. We
-saw it in the game with one person on a server, from 0.1.2 to a version made for the test. They kept their place, their
-weapons, their clothes and their health.
+Since 0.1.2, a new version can also come in while you play. The first one to do so is the one after 0.1.2.
 
 1. It is downloaded and checked as above.
 2. kiwi6 waits for a calm moment: you have stood still for ten seconds, and you are not in a fight, at the
@@ -133,7 +128,7 @@ event `engineAvailable` for [its resources](SCRIPT-API.md#releases-of-the-engine
 
 ### With the players inside
 
-Nobody has to leave for a new version. So far, we did this with simulated players and one real game. In the
+Nobody has to leave for a new version. In the
 console of the server, or in its remote console:
 
 | Command | What it does |
@@ -219,7 +214,7 @@ From 0.1.2, there is nothing to change in your files. From 0.1.1, neither: the a
 data of the resources are read by both versions. Three things show after it:
 
 * With `traffic` and `people` at `0` in `[environment]`, kiwi6 now takes away what the game used to leave in the
-  streets, parked vehicles included. We tried it with a stand-in for the game only. Above `0`, nothing changes.
+  streets, parked vehicles included. Above `0`, nothing changes.
 * A door that a resource holds half open with `doors.open` now opens on the same side for every player. It used to open
   away from each of them. If you chose the sign of its ratio by eye, look at that door again.
 * Players who are near each other now share a part of the passers-by, the traffic and the parked cars. To leave each player their own

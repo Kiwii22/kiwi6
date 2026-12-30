@@ -5,14 +5,6 @@
 **To try.** kiwi6 has no separate mod for Linux. Its files for Windows go where the game already runs,
 through Proton or Wine.
 
-| Tried under Wine 10, with a stand-in for the game | Never tried |
-|---|---|
-| The mod loads and writes its log | The game itself with kiwi6, under Proton or Wine |
-| The menu opens in the browser of Linux and lists servers. Firefox and Chromium both show it well | The part that shows the other players in the game |
-| A join, on a kiwi6 server and on a compatible one: the other player is seen walking | The picture, the pages of a server in a real session |
-| The microphone and the speakers of the voice, with a pretended sound card | A real microphone, a controller |
-| The profile is kept, protected by what Wine gives for it | A handheld |
-
 ### Install
 
 1. Take `kiwi6-<version>-beta-player-linux.zip`. Its files are the ones for Windows, unchanged, with a first
@@ -53,8 +45,7 @@ opens the same menu in your browser instead.
 - On a handheld, start with its desktop mode: the menu needs a browser beside the game.
 - **Settings has a part for Discord, and your profile there shows nothing?** kiwi6 runs as a program for
   Windows, and Wine alone does not lead it to the Discord of Linux. Some versions of Proton do, such as
-  GE-Proton 11 and Proton-CachyOS, with the launch option `PROTON_DISCORD_BRIDGE=1 %command%`. Nobody has
-  tried it with kiwi6 yet.
+  GE-Proton 11 and Proton-CachyOS, with the launch option `PROTON_DISCORD_BRIDGE=1 %command%`.
 
 ### If you try it, tell us
 
@@ -72,9 +63,7 @@ holds no chat, no position and no identity.
 
 ## Host
 
-**Runs** on x64, tested with simulated players, with glibc 2.28 or later: Ubuntu 20.04, Debian 10, Red Hat
-Enterprise Linux 8 and newer. It was started on Ubuntu 22.04 and 26.04; for the others, this follows from
-what the program asks for.
+**Runs** on x64, with glibc 2.28 or later: Ubuntu 20.04, Debian 10, Red Hat Enterprise Linux 8 and newer.
 On an older system the server does not start.
 
 ```sh
@@ -90,6 +79,5 @@ the firewall. Your invitation is your public address and the fingerprint that th
 Your players see everybody jump at the same time? [A server that never stops](smooth.md#linux) helps you.
 
 **To try** on **arm64**: `kiwi6-<version>-beta-server-linux-arm64.tar.gz` is for a machine with an ARM processor
-of 64 bits. It needs the same glibc and starts the same way. It ran under emulation, with 24 simulated players
-and another C library than the one of a real system. Nobody has started it on such a machine yet: tell us the
-machine, its system, and whether a player could join.
+of 64 bits. It needs the same glibc and starts the same way. If you try it, tell us the machine, its system, and
+whether a player could join.

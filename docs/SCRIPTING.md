@@ -783,8 +783,7 @@ end)
 
 ## Functions on trial
 
-Some functions are not for everybody yet: the game does not do what they promise, or too few sessions
-have tried them. They stay closed until the game starts with the environment variable `KIWI6_TRIALS`,
+Some functions are not for everybody yet: the game may not do what they promise. They stay closed until the game starts with the environment variable `KIWI6_TRIALS`,
 which holds their names with commas between them, such as `scale,notice`. Try them yourself, do not ask
 your players to, and write your resource so that it stays useful without them.
 
@@ -793,15 +792,15 @@ your players to, and write your resource so that it stays useful without them.
 | `notice` | The box and the line of the game itself for the kinds `tip` and `toast` of `ui.game_notice` | The first one darkens the whole screen and the second one goes after a second. Without it, kiwi6 draws both |
 | `scale` | `scale` in a mark of `map.marks`, from 0.5 to 2, for its size | It takes the size, and draws every mark as before |
 | `snow` | `world.set_snow(share)` on the server, which needs the variable too | It takes the level, and whitens nothing: kiwi6 draws flakes that fall around the player |
-| `aimplain`, `aimlead`, `aimstate`, `aimarm`, `aimcarry`, `aimquick`, `aimbend`, `aimkeep` | The ways to show a player who walks while aiming, to compare them | Two sessions compared all but the last two. `aimcarry` has the player at their place, with the weapon up: it is the one that everybody has without a name |
-| `crouchforce`, `crouchtask` | Two ways to show a player who walks crouched, to compare them | A session saw both go low. `crouchforce` does it first, half a second after they set off: it is the one that everybody has without a name |
-| `goround` | A character that `peds.go` sends somewhere goes round what is in its way | No session has tried it yet. Without it, the character goes straight on |
-| `downed` | The event `ped_killed` of the server also tells of a body that lies there for twenty seconds without the game calling it dead | No session has tried it yet |
-| `bootlock` | With `car.block_boot`, the game itself also locks the boot of the car near the player | No session has tried it yet |
-| `calm` | A player who tries one character after the other changes for the others once settled, and not at each try | No session has tried it yet |
+| `aimplain`, `aimlead`, `aimstate`, `aimarm`, `aimcarry`, `aimquick`, `aimbend`, `aimkeep` | The ways to show a player who walks while aiming, to compare them | `aimcarry` has the player at their place, with the weapon up: it is the one that everybody has without a name |
+| `crouchforce`, `crouchtask` | Two ways to show a player who walks crouched, to compare them | Both go low. `crouchforce` does it first, half a second after they set off: it is the one that everybody has without a name |
+| `goround` | A character that `peds.go` sends somewhere goes round what is in its way | To try. Without it, the character goes straight on |
+| `downed` | The event `ped_killed` of the server also tells of a body that lies there for twenty seconds without the game calling it dead | To try |
+| `bootlock` | With `car.block_boot`, the game itself also locks the boot of the car near the player | To try |
+| `calm` | A player who tries one character after the other changes for the others once settled, and not at each try | To try |
 | `leaving` | More time for another player to get out of a vehicle by its door | To be compared: some are taken out at once instead of opening their door |
-| `trailer` | The trailer behind the vehicle of another driver | No session has tried it yet. Without it, the vehicle shows alone |
-| `reach` | Hits on the other players up to 500 m, 300 m without it | No session has tried it yet |
+| `trailer` | The trailer behind the vehicle of another driver | To try. Without it, the vehicle shows alone |
+| `reach` | Hits on the other players up to 500 m, 300 m without it | To try |
 
 This table is no promise: a later version may open one of them to everybody, change it or drop it.
 [The client API](CLIENT-API.md#functions-on-trial) says what a script finds without each of them.

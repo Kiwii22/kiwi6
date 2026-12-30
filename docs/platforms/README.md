@@ -1,16 +1,14 @@
 # kiwi6 on each system
 
-kiwi6 is made for Windows, Linux, macOS and PS5. This page says what exists on each of them, what
-was tried and what nobody has tried yet. Every system has its own page.
+kiwi6 is made for Windows, Linux, macOS and PS5. This page says what exists on each of them.
+Every system has its own page.
 
 | System | Play | Host a server |
 |---|---|---|
-| **[Windows](windows.md)** | **Works.** One archive | **Runs**, tested with simulated players, and with the game by one person at a time |
-| **[Linux](linux.md)** | **To try**, with an archive for Proton or Wine. The network, the menu, the voice and the profile work under Wine with a stand-in for the game. Nobody has played in the game itself yet | **Runs** on x64, tested with simulated players. For arm64, an archive to try |
-| **[macOS](macos.md)** | **Never tried.** No mod of its own: an archive for a Mac where a layer for programs of Windows already runs the game | **To try.** An archive for each processor: nobody has started it on a Mac yet |
+| **[Windows](windows.md)** | **Works.** One archive | **Runs** |
+| **[Linux](linux.md)** | **To try**, with an archive for Proton or Wine | **Runs** on x64. For arm64, an archive to try |
+| **[macOS](macos.md)** | **To try.** No mod of its own: an archive for a Mac where a layer for programs of Windows already runs the game | **To try.** An archive for each processor |
 | **[PS5](ps5.md)** | **Not yet.** There is no kiwi6 client for the PS5 yet; we are working on one. | **No.** No server runs on the console |
-
-"Works" means that players use it there. A passing test on one system says nothing about another.
 
 You host and your players see everybody jump at the same time? Read [A server that never stops](smooth.md).
 

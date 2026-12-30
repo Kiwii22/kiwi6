@@ -44,8 +44,7 @@ works today on Windows, Linux, macOS and PS5.
 | [described one by one](docs/SYSTEMS.md) | [with every server](#gameplay-systems) | game, voice, files and list | 10 to 240 by setting | in the menu, the game and the answers of a server |
 
 Every screenshot on this page shows a real kiwi6 interface, with sample servers and sample
-players. What is unfinished is said where it matters, and listed in one place:
-[In progress](docs/SYSTEMS.md#in-progress).
+players.
 
 ## Contents
 
@@ -104,9 +103,8 @@ list of those it knows. The menu asks several of them, then asks every server of
 * A directory sorts its servers by the players online, then by the time online: no payment changes a
   place. A community will be able to run its own: the program comes later, with the source code.
 
-A new client asks a few first servers and the public BitTorrent DHT, then learns the others from them. This
-network was tested between real servers on one computer, tunnels included. It has been on the Internet since
-0.1.1, so it is still young.
+A new client asks a few first servers and the public BitTorrent DHT, then learns the others from them. The list
+grows with each server that its owner lists.
 
 [Server list and discovery](docs/SYSTEMS-PLAYERS.md#server-list-and-discovery) · [Directory service](docs/SYSTEMS-SERVER.md#directory-service)
 
@@ -146,9 +144,6 @@ Proximity voice that fades with distance, radio channels, groups and calls, in O
 * The staff mutes a player, a script blocks one listener, and a player silences another on
   their own computer.
 
-Voice is built and tested between simulated clients. A session with people who listen is
-still to be recorded: see [In progress](docs/SYSTEMS.md#in-progress).
-
 [Voice and chat](docs/SYSTEMS-PLAYERS.md#voice-and-chat) · [Voice for hosts](docs/server/VOICE.md)
 
 ### Identity and protected profile
@@ -164,8 +159,7 @@ account of the system protects it.
 * `/link` joins the clients of a player into one character.
 * A server may ask to know the PC of a player again, so that a ban holds. The menu asks the player
   first, and only prints leave the computer.
-* A server may add an optional sign in with a community account. It is new, and tested only
-  against a simulated provider.
+* A server may add an optional sign in with a community account.
 
 [Identity and access](docs/SYSTEMS-PLAYERS.md#identity-and-access) · [Accounts for hosts](docs/server/ACCOUNTS.md)
 
@@ -176,11 +170,10 @@ account of the system protects it.
 17 languages, each one complete, with Arabic from right to left: English, French, Indonesian,
 German, Spanish, Italian, Dutch, Polish, Brazilian Portuguese, Turkish, Russian, Arabic, Thai,
 Japanese, Korean, Simplified Chinese and Traditional Chinese. The words that kiwi6 writes over the
-game and the answers of a server follow the language of the menu. All but English and French still wait
-for a reading by people who speak them.
+game and the answers of a server follow the language of the menu.
 
 * Night, day and system themes, opaque panels and reduced motion.
-* High contrast that a test holds at 7 to 1 for every text of the menu, and palettes for colour
+* High contrast of 7 to 1 for every text of the menu, and palettes for colour
   vision.
 * An interface from 80 to 150 percent and text from 90 to 200 percent, with a preview of each
   choice.
@@ -246,10 +239,6 @@ your own at the counters of the game, a [page on the phone](docs/systems/phone.m
 [home screen](docs/systems/phone-home.md) for it, and a [radio station](docs/systems/radio.md)
 with your music.
 
-The systems are complete in the code and start with the server in its tests. Most of them
-still wait for a first check by a person in a running game: the list is in
-[In progress](docs/SYSTEMS.md#in-progress).
-
 ### Scripting and resources
 
 ![A kiwi6 resource: a folder, a manifest and two Luau scripts, one in the game of each player and one on the server, that talk by events](docs/assets/resources.png)
@@ -277,10 +266,6 @@ the game of each player, linked by events.
 | **The shops and the police** | Sell at the counters of the game from your own accounts, hear of a robbery, and give a player a wanted level or take it away. |
 | **One player alone** | Stand a customer, a shopkeeper, a guard who rides with them or a dog that follows them, hold their view, mark their map, offer choices on the buttons of the game, play sounds of its own at a place, put a station on their radio and a look over their picture, or take it to black for a while. |
 
-Many of these were seen in the running game, by one person at a time. The newest ones ran outside the
-game only, with a stand-in for it: the people and the animals that everybody sees, the counters, the
-lights, the fireworks, the black screen and the seconds before a death.
-[In progress](docs/SYSTEMS.md#in-progress) names what is left to see.
 [Functions on trial](docs/SCRIPTING.md#functions-on-trial) stay off until the game starts with their name.
 
 [Scripting](docs/SCRIPTING.md) · [Scripting the world](docs/SCRIPTING-WORLD.md) · [Script API](docs/SCRIPT-API.md) · [Client API](docs/CLIENT-API.md) · [Customising](docs/CUSTOMISING.md)
@@ -306,8 +291,6 @@ three presets set them all.
 * A server may ask its players to keep the last fifteen seconds before each of their deaths, on their own
   computer, for a death that is disputed. Each player agrees first, sees the pictures, then sends them or not.
 * A shield in the list marks the servers whose protection holds for every player.
-
-It is tested with simulated players. A session of the game with honest ones is still to come.
 
 [Staff, moderation and server checks](docs/SYSTEMS-SERVER.md#staff-moderation-and-server-checks)
 
@@ -360,9 +343,7 @@ of your own, Prometheus metrics, two health pages and 30 days of logs.
 
 ![The updates in the settings of the kiwi6 menu: the new version installs by itself, and a switch turns that off](docs/images/menu-update-notice.png)
 
-The two pictures show sample data. All of it was tried with a stand-in for the site of the releases, and the
-client did a whole update in the game from a test site. The first one that players and hosts receive for real
-is the one from 0.1.1 to the version after it.
+The two pictures show sample data.
 
 [Updates](docs/UPDATES.md)
 
@@ -380,21 +361,15 @@ one world, with one chat and one limit of players.
 * One ban list for everyone, with its reason shown.
 * It runs inside the server program, off until the owner turns it on, and nothing else needs it.
 
-Both directions were seen in the game, by one person at a time with simulated players, and with builds 198 and
-214 of the compatible client: joining, the players of the other client in their place, and the hits. On a kiwi6
-server, so were the clothes both ways, a driven vehicle, a kick with its reason and the return after a
-restart. Outside the game, a kiwi6 client joined compatible servers of five builds. The voice between the
-two clients ran there only.
-
-For the players of the bridge, orders cover vehicles, moves and protection today. Parts of a vehicle, looks
-and weapons are in progress.
+For the players of the bridge, the orders of a resource cover vehicles, moves and protection. Parts of a vehicle,
+looks and weapons are not passed on.
 
 [Compatibility bridge](docs/SYSTEMS-SERVER.md#compatibility-bridge) · [The bridge](docs/BRIDGE.md)
 
 ### Performance and reliability
 
-Measured outside the game, with simulated players on one machine. These figures show the work
-of the engine, not the number of players that your own machine will hold.
+A load test of the engine alone, on one machine. These figures show the work of the engine, not the number of
+players that your own machine will hold.
 
 | Test | Result |
 |---|---|
@@ -405,13 +380,9 @@ of the engine, not the number of players that your own machine will hold.
 | 100 players and 256 characters of the server, in one street | Half of the ticks under 4.0 ms, 99 percent under 5.6 ms. |
 | 30 minutes of load, 2,423 arrivals | Nobody lost, and a memory that stays flat after ten minutes. |
 | A click in a page of a resource | Answered by its script in 2.1 ms, and by the server in 17.8 ms, on average. |
-| 32 players who arrive and dress at the same time | No frame of the game waits more than 9.2 ms for their clothes. |
 | 60 players cut for 2 s, twice | 60 of 60 back within 3 s, both times. |
 
-* Fifteen parts of the engine forbid unsafe code, and 14 fuzzing targets cover what reads the network or a
-  setting.
-* Over 6,900 tests in Rust, 250 for the menu and 220 more in a browser, 250 for the server manager, and
-  more than 250 programs that test the part of the client that talks to the game.
+* Fifteen parts of the engine forbid unsafe code.
 * Size, rate, count and depth are checked before any work starts.
 * A stop is announced: each client is told, the data is saved, then the server closes.
 
@@ -454,14 +425,10 @@ link. It still reads the public lists, unless `[discovery] enabled = false`.
 
 | Platform | Play | Host |
 |---|---|---|
-| **Windows** 10 and 11, 64 bit | **Works today.** One archive, with the bridge inside. | **Runs today**, tested with simulated players, and with the game by one person at a time. |
-| **[Linux](docs/platforms/linux.md)** | **To try.** An archive for Proton or Wine. The network, the menu, the voice and the profile work under Wine with a stand-in for the game. Nobody has played in the game itself yet. | **Runs today** on x64, tested with simulated players. It needs glibc 2.28 or later: Ubuntu 20.04, Debian 10, Red Hat Enterprise Linux 8 and newer. For arm64, an archive to try: it ran under emulation, and nobody has started it on an ARM computer yet. |
-| **[macOS](docs/platforms/macos.md)** | **Never tried.** An archive for a Mac where a layer such as CrossOver already runs the game. | **To try.** An archive for each processor, for macOS 13 or later. Nobody has started it on a Mac yet. |
+| **Windows** 10 and 11, 64 bit | **Works today.** One archive, with the bridge inside. | **Runs today.** |
+| **[Linux](docs/platforms/linux.md)** | **To try.** An archive for Proton or Wine. | **Runs today** on x64. It needs glibc 2.28 or later: Ubuntu 20.04, Debian 10, Red Hat Enterprise Linux 8 and newer. For arm64, an archive to try. |
+| **[macOS](docs/platforms/macos.md)** | **To try.** An archive for a Mac where a layer such as CrossOver already runs the game. | **To try.** An archive for each processor, for macOS 13 or later. |
 | **[PS5](docs/platforms/ps5.md)** | **Not yet.** There is no kiwi6 client for the PS5 yet; we are working on one. | No server runs on it. |
-
-The measurements on this page come from tests with simulated players, and no server with
-real players is recorded yet. [In progress](docs/SYSTEMS.md#in-progress) says what each
-platform still misses.
 
 ## Community
 

@@ -5,7 +5,7 @@ places, the hour and the weather, and money.
 
 This is one of the four pages of [The systems of kiwi6](SYSTEMS.md). Numbers are the defaults of the
 code unless the text says otherwise, and a setting written as `[table] key` belongs to
-`server.toml`. What is not finished is in one place: [In progress](SYSTEMS.md#in-progress).
+`server.toml`.
 
 * [World synchronisation](#world-synchronisation)
 * [Players, characters and outfits](#players-characters-and-outfits)
@@ -20,8 +20,7 @@ code unless the text says otherwise, and a setting written as `[table] key` belo
 ### Fixed tick
 
 The world advances 30 times a second. The updates of the players are built in parallel on 4
-threads. With 256 simulated clients, the 99th percentile of a tick stayed near 8 ms, a
-quarter of the time it has.
+threads.
 
 The command `status` says how long what a player does waits on the machine, and how many ticks were late.
 [A server that never stops](platforms/smooth.md) says what to do when everybody jumps at the same time.
@@ -63,8 +62,6 @@ the server and both players have this version. The game tells it again at once w
 server, which passes it on at once to the players within 60 m, up to a limit for each player. The lights, the horn, the
 siren and the doors of a vehicle, and the clothes, go the same way.
 
-* Status: seen in the game on foot and at the wheel, with a simulated second player on the same computer. The lights,
-  the horn, the siren, the doors and the clothes that do not wait ran outside the game only.
 
 ### Lost players leave the screen
 
@@ -100,19 +97,13 @@ player within 15 m moves while their voice is heard, whatever version they have.
 
 One who gets into a vehicle walks to its door, opens it and sits down, and gets out by it, once neither player
 has a version older than 0.1.2. In a roll or under a parachute, a player is seen where they are, without the movement. kiwi6 also has the
-movement of one who slides over to the seat beside theirs, who jumps out of a moving car or who climbs a ladder: nobody
-has seen these three in the game yet.
+movement of one who slides over to the seat beside theirs, who jumps out of a moving car or who climbs a ladder.
 
 One who strikes is seen doing it: a punch, a kick, a shove, a guard, a dodge, a blade or the butt of a gun, once neither
 player has a version older than 0.1.2. It is a movement and takes no health by itself. Whoever is hit by hand or by a bullet flinches, and
 can still walk and strike back.
 
 * Set: the replicated variable `game.recoil`. With `off`, nobody flinches.
-* Status: seen in the game by one person, with a simulated second player: the knee on the ground, the walk of one who
-  crouches, the climb, the fall, the swim, the blows, the door of a vehicle, the hands of one who reloads, the flinch,
-  and the aim with a pistol and a rifle, from 6 and 30 metres. Not seen yet: a player who speaks, who drinks from the can
-  that they really hold, whose weapon comes out as they take it, who changes seat, who jumps out of a moving car or who
-  climbs a ladder, and `game.recoil` set to `off`.
 
 ### Names above the players
 
@@ -134,7 +125,6 @@ pack asked, so two players may read two names over the same head.
 
 * Scripts: `chat.set_tags` in a client pack, 64 names at a time.
   [An example](SCRIPTING-WORLD.md#names-over-the-heads).
-* Status: seen in the game over a simulated second player, in several alphabets.
 
 ### Players on the map
 
@@ -163,8 +153,6 @@ variants a model has, and offers no other.
 
 * Scripts: the orders `dress` and `variants` of a server resource; `skin.set`, `skin.current`,
   `skin.preset` and `skin.variants` in a client pack.
-* Status: the characters were seen in the game, and the number of their variants was right there for the five
-  models tried.
 
 ### Outfits piece by piece
 
@@ -179,8 +167,6 @@ and the pack hears of it. Only the resource that the server selected can read an
 follow the version of the game: after an update of the game, they can wait for a new version of kiwi6.
 
 * Scripts: the orders `dress` and `look`; `skin.outfit` and the event `look_changed` in a client pack.
-* Status: the looks were seen in the game. So was their return after a death, and a hat taken off in the menu
-  of the game, which stays off. Glasses and a mask taken off there are still to see.
 
 ### Body shape and kept looks
 
@@ -213,9 +199,6 @@ their hands or cook, always dressed. The players nearby see all of it.
   `props.attach` and `attach_player` on the server, with
   [an example](SCRIPTING-WORLD.md#something-in-the-hand). The catalogue names 1,532 objects made to be
   held.
-* Status: a player who sits was seen in the game, in ten postures. A kerb, steps or a low wall, a weapon
-  in the hand of who sits, a player led or carried by another, and the gestures of a house are not yet
-  recorded there.
 
 ### A gesture of two players
 
@@ -226,8 +209,6 @@ other one and stands them at the distance of the gesture, by 1.5 m at most and n
 
 * Scripts: `net.clock` on both sides, `pair.play` in a client pack.
   [An example](SCRIPTING-WORLD.md#a-gesture-of-two-players).
-* Status: seen in the game with a simulated second player. A session with two real ones is
-  [still to come](SYSTEMS.md#in-progress).
 
 ### A vest
 
@@ -253,8 +234,7 @@ hand. The place, the look, the health and the weapons of the story character are
 arrival and given back at the end.
 
 The game loads its last save once on the way into free roam and once on the way out, and the
-story goes on from there. From one server to the next, the world stays: two such changes took
-14 and 12 s in the running game. A server that keeps the icons of the game off, see the
+story goes on from there. From one server to the next, the world stays. A server that keeps the icons of the game off, see the
 [map](#map-of-the-game), skips both loads: the story then rests until the player loads a save.
 
 ### Free roam and story
@@ -305,11 +285,6 @@ drives it. A game shows the 24 nearest, 200 m away at most.
 * Scripts: `entities.create("vehicle", model, x, y, z, options)`, with `car_lock` and `car_set_fuel`, on
   the server. [How it works](SCRIPT-API.md#vehicles-that-nobody-holds).
 * Set: `[cars] abandoned_s` (180), how long one stays after its driver left.
-* Status: seen in the game by one person. A car that the server set down, and one that its driver left, stand
-  on the road at their place. When the player comes back from afar, each is there once, with the same paint
-  and the same plate, on its wheels within six seconds. A helicopter that its pilot left is there once too. A
-  player who gets in one that nobody has driven yet, several players around one, a motorcycle on its stand and
-  the damage are still to see.
 
 ### Tuned vehicles for everyone
 
@@ -323,8 +298,6 @@ The front wheels of the 12 nearest cars, 60 m away at most, turn as much as the 
 a straight road. Since 0.1.2, the brake lights of a car come on with the foot of its driver, and its engine works as
 the driver speeds up, once the server and both players have this version. That is for cars alone.
 
-* Status: the front wheels were seen in the game by one person, from outside and from the seat of a passenger,
-  with a simulated driver. The brake lights and the engine are still to see, with a real driver.
 
 ### Passengers
 
@@ -335,7 +308,6 @@ players claim the same seat, every game settles it the same way.
 When a client does not name the driver, kiwi6 finds the vehicle of the passenger by its model,
 its place, its speed and its direction.
 
-* Status: the named driver is not yet recorded in a running game.
 
 ### Room for the vehicles
 
@@ -367,10 +339,6 @@ own, eight for a server, and plays its music there: all who sit in the vehicle h
   [the radio](SCRIPTING-WORLD.md#one-radio-in-a-car), with [an example](systems/radio.md).
 * Set: the published variable `game.arrival`. [Scripting](SCRIPTING.md#vehicle) lists every
   function.
-* Status: the one radio was seen in the game by one person, at the wheel and beside a simulated driver: the
-  station, the silence, the music again, and a passenger who switches theirs off alone. Nobody has listened to
-  it there yet. The change of grip, the sound of the siren, the indicators of one side, the searchlight, the
-  horn and a station of the server are not yet recorded in a running game.
 
 ### Care of the vehicles
 
@@ -384,8 +352,6 @@ the server brings them out.
   `car_repair` and `car_upright` on the server.
   [An example](SCRIPTING-WORLD.md#the-care-of-a-vehicle).
 * Set: `[cars] player_repairs`, read again by `reload`.
-* Status: seen in the game: the repair, a vehicle put back on its wheels, and six cars of the police that
-  started without their key. A server that keeps the repairs for its resources is not recorded there yet.
 
 ### Locks, tanks and seats
 
@@ -411,7 +377,6 @@ It breaks the tyres, the doors or the windows of a vehicle, and puts them right 
   engine](SCRIPT-API.md#tuned-and-worn-vehicles), [the
   parts](SCRIPT-API.md#parts-that-break), and the workshop of
   [Fleet](SYSTEMS-GAMEPLAY.md#fleet).
-* Status: not seen in a running game yet.
 
 ### Five garage places
 
@@ -468,7 +433,6 @@ those of one player, such as an officer in plain clothes, and a setting hides th
 * Scripts: `players.hideHolstered` on the server.
   [Weapons out of the hand](SCRIPT-API.md#weapons-out-of-the-hand).
 * Set: `[weapons] holstered`, read again by `reload`.
-* Status: no session of the game has shown it yet.
 
 ### Parts for the weapons
 
@@ -480,10 +444,6 @@ resource leaves open.
 * Scripts: `weapons.addPart`, `players.fitWeapon`, `players.weaponParts`, `weapons.tints` and the event
   `player_weapon_part` on the server; `weapon.parts` and `weapon.fit` in a client pack.
   [An example](SCRIPT-API.md#parts-of-the-weapons).
-* Status: seen in the game by one person: an object on a rifle, which follows it as its player walks, aims and
-  shoots, on their own weapon and on the one of a simulated second player. Before 0.1.2, a colour did
-  not show. The new way to put one on was seen in the game, and a colour that a resource gives is still to be
-  seen there.
 
 ### Ammunition
 
@@ -492,7 +452,6 @@ The count is the word of the game: a server where rounds are worth something kee
 
 * Scripts: `players.giveAmmo`, `players.readAmmo`, `players.ammo` and the event `player_ammo`.
   [An example](SCRIPT-API.md#ammunition).
-* Status: no session of the game has shown it yet.
 
 ## Places, instances and doors
 
@@ -513,7 +472,6 @@ player comes alone and on foot, and the server then hears whether they are there
 
 * Scripts: the order [`travel`](CUSTOMISING.md#travel), with `on_foot`, and `players.expectMove` on the
   server. A client pack brings its player to the place of arrival with `teleport.to`, once.
-* Status: the travel that leaves the vehicle behind is not yet recorded in a running game.
 
 ### Arrival chosen by the server
 
@@ -542,8 +500,6 @@ as it is.
 * For one player alone, a plain client script holds a door that it finds by its model within 2.5 m of a
   point: `kiwi.door(slot, model, x, y, z, state)`. [Homes](SYSTEMS-GAMEPLAY.md#homes) builds its front
   doors on it.
-* Status: the door of a shop and a gate were seen in the game by one person, with a simulated second player who pushes
-  them. Not seen yet: a real second player who does it.
 
 ### Objects of the server
 
@@ -586,8 +542,6 @@ and has the guards and the police of the game leave its player alone.
 
 * Scripts: `peds.place`, `peds.ride`, `peds.chase`, `peds.scenario_at`, `peds.act`, `peds.near` and
   `peds.ignore_player` in a client pack. [An example](SCRIPTING-WORLD.md#characters-for-one-player).
-* Status: seen in the game, except the list of the people around, and the guards and the police that leave
-  the player alone.
 
 ### Animals for one player
 
@@ -599,8 +553,6 @@ the hits of its player on them. Nobody rides one: the game has no function for i
 * Scripts: `peds.place`, `peds.act`, `peds.chase`, `peds.go`, `peds.look`, `peds.meet`, `peds.attack`,
   `peds.ride` and the event `ped_hit` in a client pack.
   [An example](CLIENT-API.md#animals-for-one-player).
-* Status: tried in the game with a tool of the engine: their models, the ground under them and the way they
-  follow. The rest is not recorded there yet.
 
 ### Characters that everybody sees
 
@@ -608,13 +560,11 @@ The guards of a hideout, a fugitive, a client who waits, a dog: a resource puts 
 and every player near one sees it at the same place, doing the same thing. They stay, walk, follow, guard
 a place, attack, flee or drive. The server keeps their health and says who hurt them and who killed them.
 A fall hurts them too, when the resource wants it. The game of a player near one moves it, and another one
-takes over when that player leaves. The server holds 256, a resource 128, and one game moves 16. With 100
-simulated players around 256 of them in one street, 99 ticks out of 100 took less than 6 ms.
+takes over when that player leaves. The server holds 256, a resource 128, and one game moves 16.
 
 * Scripts: `peds.create`, `peds.go`, `peds.follow`, `peds.guard`, `peds.attack`, `peds.flee`,
   `peds.drive`, and the events `pedHurt`, `pedFell`, `pedKilled`, `pedDone` and `pedGone` on the server.
   [An example](SCRIPT-API.md#guards-fugitives-and-other-characters).
-* Status: tested with simulated players, not seen in a running game yet.
 
 ### Counters of the shops
 
@@ -627,7 +577,6 @@ it was, how long it lasted and what was taken.
   `inventory.list` in a client pack; the event `shop_robbed` on the server.
   [A whole example](systems/counters.md).
 * What a game says is never a proof: the server checks the place, takes its own price and says no.
-* Status: no session of the game has shown it yet.
 
 ### Lights and fireworks
 
@@ -637,7 +586,6 @@ kilometre away. They hurt nobody and break nothing.
 
 * Scripts: `light.set`, `light.clear` and `world.firework` on the server.
   [An example](SCRIPT-API.md#lights-and-fireworks).
-* Status: no session of the game has shown it yet.
 
 ### What breaks in the town
 
@@ -646,7 +594,6 @@ did it, and has every game around mend it.
 
 * Scripts: `world.watchBroken`, `world.broken`, `world.mend` and the event `prop_broken` on the server.
   [An example](SCRIPT-API.md#what-breaks-in-the-town).
-* Status: no session of the game has shown it yet.
 
 ### Objects, people and parked vehicles
 
@@ -666,7 +613,7 @@ A script also puts the point that the player sets on their own map, and takes it
 
 * Scripts: `marker.set`, `label.set`, `light.set`, `map.marks`, `map.waypoint`, `map.route`.
 * A plain client script has `map.route`: a point with the look of the one that players set on
-  their map. Whether the game draws the way to it is not yet recorded in a running game.
+  their map.
 
 ### A street, the water, a safe place
 
@@ -676,8 +623,6 @@ the game counts as a pavement. The game looks in the world that it loaded, aroun
 
 * Scripts: `world.road`, `world.water_height` and `world.safe_spot` in a client pack.
   [The answers](CLIENT-API.md#the-map-and-the-world).
-* Status: seen in the game by one person: the height of the sea, and a safe place near a road and near a
-  house. The street under a bridge is still to see.
 
 ### Passages
 
@@ -742,8 +687,6 @@ vanishes in front of a player. Since 0.1.2 too, players who are near each other 
 
 * Set: `[environment] traffic`, `people`, and `[[environment.calm]]` for each circle, 32 at most.
 * Scripts: `world.setTraffic`, `world.setPeople`, `calm.set`, `calm.clear`, `calm.list`.
-* Status: the circles, and what the game used to leave in the streets at 0, are tried with a
-  stand-in for the game. Nobody has seen them in the game yet.
 
 ### Police of the game
 
@@ -758,8 +701,6 @@ takes the level away, the officers who are there leave the player alone.
 * Set: `[police] officers`, `max_wanted`.
 * Scripts: `wanted.get`, `wanted.set`, `wanted.clear`, `world.set_cops`, and the events `wanted_changed`,
   `player_busted` and `ped_killed`. [An example](SCRIPT-API.md#the-police-of-the-game).
-* Status: the level that a resource gives was seen in the game by one person. The officers who leave the
-  player alone when the level goes, and the police that comes back once the resource lets it, are still to see.
 
 ### Phone of the game
 

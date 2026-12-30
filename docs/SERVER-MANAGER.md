@@ -559,8 +559,7 @@ A server under the manager never replaces its own executable. It asks the same
 hosts only to tell its scripts that a release exists, and only while the
 manager may ask: `off` reaches a server at its next start.
 
-Automatic updates need Node.js 20.3 or later. Their tests passed with Node.js
-25.4.0 on Windows and 20.20.2 on Linux.
+Automatic updates need Node.js 20.3 or later.
 
 ## Backup and recovery
 

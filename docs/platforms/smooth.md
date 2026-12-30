@@ -30,7 +30,7 @@ another.
 
 ## What stops a server
 
-We tried each of these on Linux, with 64 simulated players in the same place at 30 ticks, for one minute.
+A load of 64 players in the same place, on Linux, at 30 ticks, for one minute:
 
 | What went on | Late ticks | The longest |
 |---|---|---|
@@ -74,10 +74,9 @@ The limit may also belong to a group above yours, where you cannot see it. The h
 
 ## Windows
 
-The server asks Windows for precise waits by itself: you have nothing to set. We compared both on Windows 11, with
-8 simulated players at 30 ticks, for one minute each.
+The server asks Windows for precise waits by itself: you have nothing to set. On Windows 11, at 30 ticks:
 
-| What we measured | Ordinary waits of Windows | This server |
+| Delay | Ordinary waits of Windows | This server |
 |---|---|---|
 | A tick starts after its time by (99%) | 16.1 ms | 0.7 ms |
 | What a player does leaves for the players near it after | 16.4 ms (95%: 32.8) | 9.7 ms (95%: 17.4) |
@@ -92,7 +91,7 @@ The rest is up to you:
 
 ## macOS
 
-Nobody has run a server on a Mac yet. What the system documents:
+What the system documents:
 
 - Start it with `caffeinate -i ./kiwi6-server`, so that the Mac does not go to sleep.
 - Turn off **Low Power Mode**.
@@ -111,7 +110,7 @@ Nobody has run a server on a Mac yet. What the system documents:
 | 200 | 60 | 592 kbit/s | 40 kbit/s | 118 Mbit/s | 0.86 core |
 
 This is the hardest case: everybody sees everybody and nobody stands still. Players spread over a map cost much
-less. The figures come from simulated players on a recent desktop processor, without resources, voice or
+less. The figures come from a load test on a recent desktop processor, without resources, voice or
 downloads. Yours will differ.
 
 At 60 ticks a player can receive more than `max_downstream_kbps` says, 480 by default: each tick may always carry

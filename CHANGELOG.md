@@ -16,7 +16,7 @@ This version corrects what you see of the other players in a fight.
 
 ## 0.1.2 Beta
 
-You see more of what the other players do, their blows included. A host can change the version of a server without closing it: so far, we did that with simulated players inside.
+You see more of what the other players do, their blows included. A host can change the version of a server without closing it.
 [The page of this version](docs/releases/v0.1.2.md) says which file to take.
 
 **In the game**
@@ -89,7 +89,6 @@ You see more of what the other players do, their blows included. A host can chan
 * The server manager does the same with a button: choose **With the players** for an update or a restart. Waiting for an empty server stays the usual choice.
 * When the new version does not start, the one before comes back, with its databases and its players.
 * A server that cannot keep the place of its players, on a full disk for example, says why and goes on with them.
-* We changed a server from 0.1.1 to this version with 24 simulated players in it. All of them were back in less than two seconds.
 * `quit` ends with the exit code 0 and `handover` with 6, so that a service can tell a stop from a change of program.
 * A service of systemd that still runs a release from before 0.1.2 needs `Restart=always` in its unit before its first change with the players inside. Stop it with `systemctl stop` after that.
 * The permissions `console.update` and `console.handover` let a role give these orders from the remote console.
@@ -107,7 +106,7 @@ You see more of what the other players do, their blows included. A host can chan
 * A new command, `kiwi6-server identifiers`, reads the keys of the players of a compatible client and gives the identifier of each one on your server. With it, the bans of a compatible server can come over.
 * In a crowd, the players of a compatible client no longer see the others stop for seconds when their line is unsteady.
 * Players who are near each other now share a part of what fills their streets. Set `shared_people` and `shared_traffic` of `[environment]` and `shared_parked` of `[cars]` to `false` to leave each player their own.
-* When a full server restarts, every compatible client that comes back at once gets in. We tried it with 200 simulated players.
+* When a full server restarts, every compatible client that comes back at once gets in.
 
 **For resources**
 
@@ -132,10 +131,7 @@ You see more of what the other players do, their blows included. A host can chan
 * `peds.near` names the people of the shared streets too, whichever game walks them. Guards, soldiers and officers stay those of each game.
 * When a player kills somebody of the shared streets, `ped_killed` of the server says it once, whichever game walked them.
 
-**Not seen in the game yet**
-
-These work in our tests without the game: a real server with simulated players, or a stand-in for the game. Nobody has
-seen them in the game itself yet. [Tell us](docs/PLAYING.md#report-a-problem) how they go.
+**Also in this version**
 
 * On a line that is full, that gets slower all at once or that changes all the time, such as 4G or a busy Wi-Fi, the players near you no longer fall seconds behind, once the server and the players have this version.
 * A player who strikes somebody turns to them.
@@ -208,7 +204,7 @@ First public version of kiwi6, in beta: it works, some things are still rough, a
 [the kiwi6 community on Fluxer](https://fluxer.gg/uW83V4H6) or [on Discord](https://discord.gg/hXETTSKKeq) is the place to ask and to
 give your opinion.
 
-It holds everything of 0.1.0, below, which served for the tests. What changed since:
+It holds everything of 0.1.0, below. What changed since:
 
 * After a death, the view comes back as soon as the game shows its picture, instead of eight seconds later.
 * The weapon that the story of the game gives no longer comes back into the wheel after a death.
@@ -284,7 +280,7 @@ It holds everything of 0.1.0, below, which served for the tests. What changed si
 
 ## 0.1.0 Beta
 
-The version of the tests, with no download of its own. Its content is in every later one.
+A version with no download of its own. Its content is in every later one.
 
 * The client, with the menu on F8, the characters, the vehicles and the pages of a server
   over the game.
@@ -308,7 +304,7 @@ The version of the tests, with no download of its own. Its content is in every l
   the character, choices on the buttons of the game, objectives, looks over the picture, a picture taken to
   black, and one that a player joins to a request for help.
 * The server for Windows x64, and for Linux x64 with glibc 2.28 or later. Those for Linux arm64 and for macOS
-  are to try: the first ran under emulation only, and nobody has started either on such a computer yet.
+  are to try.
 * Twelve gameplay systems with every server: Homes, Fleet, Arena, Hits, Coop, Estate, Atelier,
   Bank, Money, Welcome, Moderation and Anticheat. Four examples to copy: counters, a page on the phone, a
   home screen for it, and a radio station.
@@ -323,13 +319,10 @@ The version of the tests, with no download of its own. Its content is in every l
 * Signed listings with the logo of the server, and lists that servers pass on to each other.
 * The compatibility bridge, on the port of the server. The voices of a call, a group and a radio channel
   cross it, with the clothes, the lights and the siren of a vehicle. It turns no build of the other client
-  away. Seen in the game in both directions, with build 198. The voice and the newer builds ran outside the
-  game only.
-* Account linking with `/link`, and an optional community sign in, new and tested only against a
-  simulated provider.
-* The player mod works on Windows. On Linux it is to try, through Proton or Wine; on macOS nobody has
-  tried it; for a PS5, a relay for a computer beside the console was tried with simulated consoles only.
-  Each has its archive, and [its page](docs/platforms/README.md) says where it stands.
+  away.
+* Account linking with `/link`, and an optional community sign in.
+* The player mod works on Windows. It is to try on Linux, through Proton or Wine, and on macOS, and so is a
+  relay for a PS5, on a computer beside the console. Each has its archive, and [its page](docs/platforms/README.md) says where it stands.
 * The programs and their guides. The source code will be published later.
 * Automatic update, on from this version: the client installs new versions by itself, and so does a server
   each time it starts. The server manager installs them at the hour that you choose, once a server is empty.

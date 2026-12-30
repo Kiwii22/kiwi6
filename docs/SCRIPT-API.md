@@ -970,8 +970,7 @@ The game has blows of its own for somebody who does not fight back, or who lies 
 200 for one: a whole life. What shows a player in the game of another never fights back, so that two punches could
 kill. The server tells the fall and the health apart:
 
-- With empty hands, a blow for which the game counts 25 or more has `damage` at 23, the most that a plain punch took
-  when we measured them.
+- With empty hands, a blow for which the game counts 25 or more has `damage` at 23, the most that a plain punch takes.
 - With a gun in the hand, `damage` is 70 at most: what a plain blow with the butt takes, whichever gun it is.
 - Where the number is made smaller, `ragdoll` is `true`: the character falls, and gets up by itself a moment later.
   `raw` then holds what the game counted. A resource that has a scale of its own reads `hit.raw or hit.damage`.
@@ -1636,7 +1635,7 @@ end)
 - It is a drawing: whether a player stands in it is for the resource to say, with `players.position(id)`.
 - A game that draws them has the capability `map-areas-v1`. A player on an older client, or on another client through
   the gateway, sees none: `players.client(id).capabilities["map-areas-v1"]` says which one has them.
-- **Not seen in a game yet**: how the game draws them, and where it writes the name.
+- **On trial**: a game draws them only under the name `areas`: see [Functions on trial](CLIENT-API.md#functions-on-trial).
 
 ## Calm streets
 
@@ -1743,7 +1742,7 @@ end)
   The last call counts, whichever resource made it. It ends with its time, with the session of the player, or with
   the resource that made it. It outlives a death.
 - Nobody else sees it, and it makes nobody run faster: no rule of the server counts it.
-- **Not seen in a game yet**: a breath that goes and comes back as the server says.
+- **On trial**: a game follows it only under the name `stamina`: see [Functions on trial](CLIENT-API.md#functions-on-trial).
 
 A client script reads the breath itself with `stamina.get()`: what is left, and the most.
 
@@ -1890,9 +1889,6 @@ looks right proves nothing, and one that looks wrong tells your team whom to loo
 
 An older client says the weapon alone: the two others give `nil` and `not known`, but for a vehicle of the server.
 
-**Not seen in a game yet**: what the game answers for a character that another mod hides, and for the cars of its own
-calls and missions.
-
 ## Vehicles that nobody holds
 
 The game of one player holds a vehicle of the server: it makes its body, and the others show what that
@@ -1993,10 +1989,8 @@ end)
 - Every KIWI6 game keeps the engine off, those of before too. A client that comes by a gateway to another network only
   knows an empty tank: `car_engine` answers `true, "unsupported"` for a vehicle that has none.
 
-**Not seen in a game yet**: less power, less speed, other brakes and a steering that pulls. Until then a game offers
-the first three only on trial, under the name `wear`, and the last one under `pull`: see
-[Functions on trial](CLIENT-API.md#functions-on-trial). The engine that is kept off is the one of an
-empty tank, which games have shown.
+**On trial**: a game offers less power, less speed and other brakes only under the name `wear`, and a steering that
+pulls only under `pull`: see [Functions on trial](CLIENT-API.md#functions-on-trial).
 
 ## Parts that break
 
@@ -2047,9 +2041,6 @@ end)
 - A wreck stays one, whatever is put right on it, until `body = true` or `car_repair`.
 - An order `create` makes the vehicle in the game of one player: break it once he has it, after `player_car`.
 
-**Not seen in a game yet**: the parts of a vehicle that a player holds, broken and put right one by one. The ones of the
-vehicles that nobody holds are broken and put right as those of a driver are for the others, which games have shown.
-
 ## Vehicles of the streets
 
 The traffic is the one of each game: the vehicle that stands before one player is in no other game. `car_adopt` makes it
@@ -2087,7 +2078,7 @@ end)
 - A game gives one with the capability `vehicle-adopt-v1`. The answer is `unsupported` for a player with any other
   client: he sees the one that another player gave as every vehicle that nobody holds.
 
-**Not seen in a game yet**: a vehicle of the streets that is taken over.
+**On trial**: a game gives one only under the name `adopt`: see [Functions on trial](CLIENT-API.md#functions-on-trial).
 
 ### Cars that stand parked
 
@@ -2177,7 +2168,7 @@ end)
   nobody there when it has no driver. No player of a compatibility gateway sees it.
 - Before an order `create` brings such a vehicle out for a player, take it off.
 
-**Not seen in a game yet**: the vehicle on its truck. Until then a game offers it only on trial, under the name `tow`
+**On trial**: a game shows the vehicle on its truck only under the name `tow`
 (see [Functions on trial](CLIENT-API.md#functions-on-trial)), and the answer is `unsupported` without it.
 
 ## Crates on a vehicle and in both hands
@@ -2245,8 +2236,8 @@ on("entityRemoved", function(id) beds[id] = nil end)
   arms. An older game shows nothing on the vehicle. It shows the crate before the chest of another player with the arms
   down, or nothing for a line `furniture`.
 
-**Not seen in a game yet**: an object on a vehicle, and the arms that carry one. Until then a game offers them only on
-trial, under the names `load` and `carry` (see [Functions on trial](CLIENT-API.md#functions-on-trial)), and the answer
+**On trial**: a game shows an object on a vehicle, and the arms that carry one, only
+under the names `load` and `carry` (see [Functions on trial](CLIENT-API.md#functions-on-trial)), and the answer
 is `unsupported` without them.
 
 ## Parts of the weapons
@@ -2312,8 +2303,6 @@ refused there. Two colours in two slots: the last one put on shows.
 An older client shows the weapons without their parts, or without their colours, and its scripts have no
 `weapon.fit`.
 
-**Not seen in a game yet**: where a part hangs on each weapon.
-
 ### Real parts of the weapons
 
 The game has its own sights, magazines and ends of the barrel. A part with a `piece` is one of them, and goes in place
@@ -2333,8 +2322,7 @@ weapons.addPart("drum", { label = "40 rounds", piece = "mag-40-metal", weapons =
 - It is the look alone: a magazine of 40 gives no more rounds, a suppressor leaves the sound as it is, and a scope does
   not change how the weapon aims.
 
-The server tells them to every player near, also to one who comes later. **On the weapon of another player they were not
-seen in a game yet.** A game that does not have a part yet tries again for a minute. With `parts-off` in `KIWI6_TRIALS` the server has none: `weapons.addPart` answers `false` and
+The server tells them to every player near, also to one who comes later. A game that does not have a part yet tries again for a minute. With `parts-off` in `KIWI6_TRIALS` the server has none: `weapons.addPart` answers `false` and
 `this server has no pieces: KIWI6_TRIALS says parts-off`, and `weapons.pieces` gives an empty list. A game with that name,
 or an older one, shows the weapon as it is, and its scripts do not have the part in their list.
 
@@ -2413,8 +2401,6 @@ end)
 What is only knocked over or pushed is not broken for the game, and neither is a window of a building: it is part of
 the building, not an object. Doors and what the scripts place are left out. An older client says nothing and mends
 nothing.
-
-**Not seen in a game yet**: which objects the game knows as broken, and which it mends.
 
 ## Tanks
 
@@ -2883,8 +2869,8 @@ within 15 seconds. From then on the world goes with the target, on foot and in a
 stays where it is, held, and nothing hurts it. At the end the picture is black again until the ground
 around the character is loaded, four seconds at most.
 
-**Not seen in a game yet**: the view of a player who is far away. Until then a game goes there only on
-trial, under the name `far` (see [Functions on trial](CLIENT-API.md#functions-on-trial)). Without it, and
+**On trial**: a game goes to a player who is far away only
+under the name `far` (see [Functions on trial](CLIENT-API.md#functions-on-trial)). Without it, and
 with a client from before, such a target gives `distant` at once.
 
 During a view, another target takes the place of the one before: call `players.observe` again, without

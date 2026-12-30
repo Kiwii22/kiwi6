@@ -6,7 +6,7 @@
 console today.
 
 Until 0.1.1, kiwi6 came with a relay for a computer beside the console. It was not a client for the PS5, and it
-was tried with simulated consoles only. It is no longer supplied.
+is no longer supplied.
 
 ## Host
 

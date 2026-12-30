@@ -218,9 +218,6 @@ What you find there depends on the server.
 
 ## Voice
 
-Voice works between simulated players. It is [in progress](SYSTEMS.md#in-progress) until
-people have confirmed it in real sessions.
-
 In **Settings**, then **Voice**:
 
 1. The **Microphone** is on at your first start, with **Push to talk** on the **N** key: hold N

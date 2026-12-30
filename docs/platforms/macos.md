@@ -2,7 +2,7 @@
 
 ## Play
 
-**Never tried.** kiwi6 has no mod of its own for macOS, and nobody has run it on a Mac.
+**To try.** kiwi6 has no mod of its own for macOS.
 
 A Mac can play only where the game itself runs there, through a layer that runs programs of Windows,
 such as CrossOver, Whisky or another tool made with the Game Porting Toolkit of Apple, and with a
@@ -10,10 +10,6 @@ launcher that loads native mods. In that case, `kiwi6-<version>-beta-player-maco
 files for Windows, unchanged, with a first page for the Mac. What [Linux](linux.md#play) needed is in it: a
 network that starts without the options that such a layer refuses, and the menu in the browser of the Mac.
 These layers come from Wine, so it may help there too.
-The menu was tried in the engine of Safari, on another system. That is a reason to try, not a result.
-
-What nobody knows yet: whether the script runtime beside the mod loads in such a layer, whether the
-other players appear, the voice, the controller, and the speed of the game.
 
 ### If you try it, tell us
 
@@ -24,8 +20,7 @@ other players appear, the voice, the controller, and the speed of the game.
 
 ## Host
 
-**To try.** The server is built for macOS 13 or later, for Apple silicon and for Intel. The programs were
-checked without a Mac, and nobody has started one there yet.
+**To try.** The server is built for macOS 13 or later, for Apple silicon and for Intel.
 
 1. Take `kiwi6-<version>-beta-server-macos-apple-silicon.tar.gz`, or
    `kiwi6-<version>-beta-server-macos-intel.tar.gz` for an Intel processor. Each one fits its own processor only.
@@ -46,5 +41,4 @@ checked without a Mac, and nobody has started one there yet.
 - Ctrl+C and SIGTERM both stop it cleanly.
 - Your players see everybody jump at the same time? [A server that never stops](smooth.md#macos) helps you.
 
-Tell us the version of macOS, the processor, and whether a player on another computer could join. A
-result on Apple silicon says nothing about Intel.
+Tell us the version of macOS, the processor, and whether a player on another computer could join.

@@ -5,7 +5,7 @@ written on, storage, and the libraries and tools for developers.
 
 This is one of the four pages of [The systems of kiwi6](SYSTEMS.md). Numbers are the defaults of the
 code unless the text says otherwise, and a setting written as `[table] key` belongs to
-`server.toml`. What is not finished is in one place: [In progress](SYSTEMS.md#in-progress).
+`server.toml`.
 
 * [Gameplay systems](#gameplay-systems)
 * [Scripts](#scripts)
@@ -236,7 +236,6 @@ copied and changed.
 * [Phone home](systems/phone-home.md): the home screen of your server on that phone, with a
   wallpaper for each player, icons and calls to your services.
 * [Radio](systems/radio.md): a radio station with your own music, in every vehicle.
-* Status: the phone was seen in the game. The three others are not recorded there yet.
 
 ## Scripts
 
@@ -303,9 +302,7 @@ arrival goes, and hears why they left: a cut, a crash, a freeze, a kick or their
 A player stays down until somebody helps. Another one takes them across the shoulders or leads them by the
 side, and seats them in a vehicle. A resource also hangs an object on a body, a tool or a box for instance.
 Everyone nearby sees it. The one who is carried is let go when either dies, leaves, gets in a vehicle or
-changes instance. A player kept on the ground and an object in the hand were seen in the game. One who is
-carried or led is [not recorded there yet](SYSTEMS.md#in-progress). [An
-example](SCRIPTING-WORLD.md#down-carried-led).
+changes instance. [An example](SCRIPTING-WORLD.md#down-carried-led).
 
 * Scripts: `down`, `is_down`, `attach_player`, `detach_player`, `props.attach`, `props.detach`, and
   the events `player_down`, `player_attached` and `player_detached`. The first four exist as
@@ -316,7 +313,7 @@ example](SCRIPTING-WORLD.md#down-carried-led).
 
 Create a vehicle that stands there for everybody, lock it so that nobody gets in, seat a player in it, give
 it a tank that empties as its driver goes, repair it, put it back on its wheels, paint it, say how it runs,
-and read who sits where. A vehicle that stands there, the lock, the seats and the tank were seen in the game.
+and read who sits where.
 
 * Scripts: `entities.create`, `car_lock`, `car_locked`, `car_set_fuel`, `car_fuel`, `car_repair`,
   `car_upright`, `car_paint`, `car_tune`, `car_props`, `players.car`, the `occupants` and the `health` of
@@ -378,9 +375,7 @@ A pack plays the movements and the scenarios of the game, gestures of the arms, 
 a gesture of two, another way to walk, and sound files of its own, at a place of the world or on a player.
 The volume of a sound that plays changes without a step, and a sound may start in its middle: whoever
 arrives late hears what the others hear. It offers up to three choices on the buttons of the game, writes
-what to do next, and puts a look of the game over the picture. The players nearby see the movements. The
-movements, the gestures of the arms, the one of two players, the walks, the choices and the looks were
-seen in the game. The sounds are [not yet recorded there](SYSTEMS.md#in-progress).
+what to do next, and puts a look of the game over the picture. The players nearby see the movements.
 
 * Scripts: `anim.play`, `anim.scenario`, `pair.play`, `ped.pose`, `ped.sit`, `ped.walk_style`, `sound.play`,
   `sound.volume`, `hud.prompts`, `hud.objective`, `screen.filter` and `ui.game_notice`, in
@@ -442,8 +437,7 @@ the newest good copy and says so.
 
 Each client file is checked by its SHA-256 sum before it is used. A resource sends up to 12
 MiB and a server up to 64 MiB. Above 8 MiB, an older client goes without the resource, and the log
-of the server says so. Each player fetches 8 MiB at once, then 4 MiB a second. In a session of the
-real game, 10 resources arrived in 0.56 s.
+of the server says so. Each player fetches 8 MiB at once, then 4 MiB a second.
 
 ### Cache
 
